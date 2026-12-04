@@ -76,7 +76,7 @@ const CONFIG = {
 
   /* Video */
   .marco { background:linear-gradient(135deg,var(--rojo),#5f0f0f); padding:6px; border-radius:18px; box-shadow:0 16px 40px rgba(0,0,0,.45); }
-  .marco video { display:block; width:100%; aspect-ratio:16/9; background:#000; border-radius:13px; }
+  .marco video { display:block; width:100%; height:auto; aspect-ratio:16/9; background:#000; border-radius:13px; }
 
   /* Tabla técnica */
   table { width:100%; border-collapse:collapse; background:var(--panel); border:1px solid var(--borde); border-radius:14px; overflow:hidden; }
@@ -181,9 +181,9 @@ const CONFIG = {
   <section id="video" aria-labelledby="t-video">
     <h2 id="t-video">Video de presentación</h2>
     <div class="marco">
-      <video controls playsinline preload="metadata" poster="assets/demo_portada.jpg">
-        <source src="assets/demo_vortex.mp4" type="video/mp4">
-        Tu navegador no puede mostrar el video. <a href="assets/demo_vortex.mp4">Abrilo acá</a>.
+      <video controls playsinline preload="metadata" width="1024" height="576" poster="assets/demo_portada.jpg?v=2">
+        <source src="assets/demo_vortex.mp4?v=2" type="video/mp4">
+        <a href="assets/demo_vortex.mp4?v=2">Ver el video de presentación</a>
       </video>
     </div>
   </section>
