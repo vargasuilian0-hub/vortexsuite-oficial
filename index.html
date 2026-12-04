@@ -77,6 +77,9 @@ const CONFIG = {
   .boton.grande svg { width:24px; height:24px; flex:none; }
   :focus-visible { outline:3px solid #fca5a5; outline-offset:2px; }
   .nota { color:var(--suave); font-size:13.5px; margin-top:10px; text-align:center; }
+  .ia-dual { margin-top:16px; padding:14px 16px; border:1px solid var(--rojo); border-left:4px solid var(--rojo2); border-radius:12px; background:rgba(185,28,28,.10); }
+  .ia-dual b { color:var(--hueso); display:block; font-size:16px; margin-bottom:4px; }
+  .tarjeta .ia-dual p { color:var(--texto); font-size:14.5px; }
 
   /* Video */
   .marco { background:linear-gradient(135deg,var(--rojo),#5f0f0f); padding:6px; border-radius:18px; box-shadow:0 16px 40px rgba(0,0,0,.45); }
@@ -178,7 +181,7 @@ const CONFIG = {
       <img src="assets/icono.png" alt="Ícono rojo de VortexSuite Pro" width="104" height="104">
       <div>
         <h1 id="titulo">VortexSuite Pro para Windows</h1>
-        <p class="sub">v1.1.0 · VortexSuite Labs (Paraguay)</p>
+        <p class="sub">v1.2.0 · VortexSuite Labs (Paraguay)</p>
         <div id="verificado" hidden>
           <span class="sello">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.4 8-8 9-4.600-1-8-4-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg>
@@ -193,6 +196,10 @@ const CONFIG = {
       Descargar Última Versión (VortexSuite_Pro_Setup.exe)
     </a>
     <p class="nota">Ya trae todo adentro: no hace falta instalar Python ni FFmpeg. La descarga es libre; para usarlo necesitás una licencia.<span id="peso"></span></p>
+    <div class="ia-dual" role="note">
+      <b>Nuevo: Cerebro IA Dual integrado, gratis</b>
+      <p>Elegí Modo Vendedor (ganchos, guiones de venta y respuestas de cierre), Modo Analista (tendencias, estructura de videos y planes) o dejalo en Auto. Funciona sin pagar nada: usa la IA gratis incluida y, si no hay conexión, las plantillas locales. Si querés más velocidad, pegá en Ajustes una clave gratis de Google AI Studio o Groq.</p>
+    </div>
   </section>
 
   <section id="video" aria-labelledby="t-video">
@@ -212,7 +219,7 @@ const CONFIG = {
       <tr><th scope="row">Sistema operativo</th><td>Windows 10 / 11 - 64 bits</td></tr>
       <tr><th scope="row">Idioma</th><td>Español</td></tr>
       <tr><th scope="row">Licencia</th><td>Activación por Código Único</td></tr>
-      <tr><th scope="row">Versión</th><td>1.1.0</td></tr>
+      <tr><th scope="row">Versión</th><td>1.2.0</td></tr>
       <tr><th scope="row">Fecha</th><td>04 dic. 2026</td></tr>
       <tr id="fila-tamano" hidden><th scope="row">Tamaño de la descarga</th><td id="tamano"></td></tr>
       <tr id="fila-huella" hidden><th scope="row">Huella SHA-256</th><td class="huella" id="huella"></td></tr>
