@@ -24,7 +24,7 @@ const CONFIG = {
 
   // Datos del instalador publicado. Si quedan vacíos, la página no los muestra.
   TAMANO:   "235 MB",
-  SHA256:   "52d3a99150a0afc5c961a5c8e749014657b9771e9a787e2a9a706e8d456bb9c6",
+  SHA256:   "6ed9405f3fc66c584eb95b431303e2168de08637d967bd7e67c85d8b6f0807c4",
   ANALISIS: "Analizado con Microsoft Defender el 04/12/2026: sin amenazas"
 };
 </script>
@@ -163,6 +163,33 @@ const CONFIG = {
   footer p + p { margin-top:9px; }
   [hidden] { display:none !important; }
   @media (max-width:560px) { .ficha-alta { flex-direction:column; text-align:center; } th, td { display:block; width:100%; } th { padding-bottom:0; border-bottom:0; } td { padding-top:3px; } }
+  /* Flujo: de la orden al resultado */
+  .flujo { display:grid; gap:16px; }
+  .flujo-fila { display:grid; grid-template-columns:1fr 1fr 1.35fr 1.25fr; gap:0; background:var(--panel); border:1px solid var(--borde); border-left:4px solid var(--rojo); border-radius:16px; overflow:hidden; }
+  .flujo-fila > div { padding:16px 18px; position:relative; }
+  .flujo-fila > div + div { border-left:1px solid var(--borde); }
+  .flujo-fila > div:not(:last-child)::after { content:"→"; position:absolute; right:-11px; top:50%; transform:translateY(-50%); width:22px; height:22px; border-radius:50%; background:var(--rojo); color:#fff; font-weight:800; font-size:13px; display:grid; place-items:center; z-index:1; }
+  .flujo-paso { display:block; font-size:11.5px; font-weight:800; letter-spacing:.6px; text-transform:uppercase; color:var(--rojo2); margin-bottom:6px; }
+  .flujo-fila h3 { color:var(--hueso); font-size:16px; margin-bottom:6px; }
+  .flujo-fila p, .flujo-fila li { color:var(--suave); font-size:14px; }
+  .flujo-fila ul { list-style:none; margin:0; padding:0; display:grid; gap:7px; }
+  .flujo-fila li::before { content:"✔"; color:var(--verde2); font-weight:800; margin-right:8px; }
+  .captura { display:block; width:100%; padding:0; border:1px solid var(--borde); border-radius:10px; overflow:hidden; background:#000; cursor:zoom-in; aspect-ratio:16/10; }
+  .captura img { display:block; width:100%; height:100%; object-fit:cover; object-position:top; transition:transform .25s; }
+  .captura:hover img, .captura:focus-visible img { transform:scale(1.04); }
+  .captura:focus-visible { outline:2px solid var(--rojo2); outline-offset:2px; }
+  .pie-captura { display:block; font-size:12px; color:var(--suave); margin-top:6px; }
+  dialog.visor { padding:0; border:1px solid var(--borde); border-radius:14px; background:var(--fondo); max-width:min(1200px,94vw); max-height:92vh; }
+  dialog.visor::backdrop { background:rgba(0,0,0,.82); }
+  dialog.visor img { display:block; max-width:100%; height:auto; }
+  dialog.visor .cerrar { position:sticky; top:8px; float:right; margin:8px; background:var(--rojo); color:#fff; border:0; border-radius:8px; padding:6px 12px; font-weight:800; cursor:pointer; }
+  @media (max-width:900px) { .flujo-fila { grid-template-columns:1fr 1fr; } .flujo-fila > div:nth-child(3) { border-left:0; } .flujo-fila > div:nth-child(n+3) { border-top:1px solid var(--borde); } .flujo-fila > div:nth-child(2)::after { display:none; } }
+  @media (max-width:560px) { .flujo-fila { grid-template-columns:1fr; } .flujo-fila > div + div { border-left:0; border-top:1px solid var(--borde); } .flujo-fila > div::after { display:none !important; } }
+  /* Rinde desde el primer día */
+  .valor { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; }
+  .valor .tarjeta { border-top:3px solid var(--rojo); }
+  .valor .grande { font-size:26px; font-weight:800; color:var(--hueso); display:block; margin-bottom:4px; }
+  .plan ul li.ia { color:var(--hueso); font-weight:700; }
 </style>
 </head>
 <body>
@@ -210,6 +237,60 @@ const CONFIG = {
         <a href="assets/demo_vortex.mp4?v=2">Ver el video de presentación</a>
       </video>
     </div>
+  </section>
+
+  <section id="tutorial" aria-labelledby="t-tutorial">
+    <h2 id="t-tutorial">Tutorial: recorrido por el programa (1 minuto)</h2>
+    <div class="marco">
+      <video controls playsinline preload="metadata" width="1280" height="720" poster="assets/tutorial_portada.jpg">
+        <source src="assets/tutorial_vortex.mp4" type="video/mp4">
+        <a href="assets/tutorial_vortex.mp4">Ver el tutorial</a>
+      </video>
+    </div>
+    <p class="nota">Grabado en VortexSuite Pro 1.2 con datos de ejemplo.</p>
+  </section>
+
+  <section id="flujo" aria-labelledby="t-flujo">
+    <h2 id="t-flujo">De la orden al resultado, en vivo</h2>
+    <p class="nota" style="text-align:left;margin:0 0 14px">Capturas reales del programa con datos de ejemplo. Tocá una captura para verla grande.</p>
+    <div class="flujo">
+      <article class="flujo-fila">
+        <div><span class="flujo-paso">1 · Tu orden</span><h3>Fábrica de Videos en Lote</h3><p>Pegás los datos de tu producto, elegís una plantilla comercial y cuántos videos querés.</p></div>
+        <div><span class="flujo-paso">2 · Motor Vortex IA</span><h3>Modo Vendedor</h3><p>El Cerebro IA Dual escribe un guion distinto para cada video y Vortex le pone voz, música y subtítulos.</p></div>
+        <div><span class="flujo-paso">3 · Captura real</span><button type="button" class="captura" data-grande="assets/capturas/cap_fabrica.png"><img src="assets/capturas/cap_fabrica.png" alt="Captura de la Fábrica de Videos en Lote con el selector del Cerebro IA Dual" loading="lazy" width="2880" height="1800"></button><span class="pie-captura">Fábrica en Lote + Cerebro IA Dual</span></div>
+        <div><span class="flujo-paso">4 · Resultados</span><ul><li>Videos verticales 1080×1920 en MP4</li><li>Guiones sin ganchos repetidos</li><li>Subtítulos palabra por palabra</li><li>Texto para publicar con hashtags</li></ul></div>
+      </article>
+      <article class="flujo-fila">
+        <div><span class="flujo-paso">1 · Tu orden</span><h3>Pack Influencer y Clonador</h3><p>Elegís tu rubro, por ejemplo «Influencer o creador», y pegás un guion que te funcionó.</p></div>
+        <div><span class="flujo-paso">2 · Motor Vortex IA</span><h3>Modo Analista</h3><p>Saca la estructura del guion sin copiar frases y arma los videos con tus propios clips.</p></div>
+        <div><span class="flujo-paso">3 · Captura real</span><button type="button" class="captura" data-grande="assets/capturas/cap_influencer.png"><img src="assets/capturas/cap_influencer.png" alt="Captura del pack Influencer o creador, estilos de edición y Clonador de estructura" loading="lazy" width="1378" height="3830"></button><span class="pie-captura">Pack Influencer + Clonador por referencia</span></div>
+        <div><span class="flujo-paso">4 · Resultados</span><ul><li>Ficha configurada en un clic</li><li>Plantilla de estructura editable</li><li>Estilo de edición y etapa de tu cuenta</li><li>MP4 vertical que abrís en CapCut para retocar</li></ul></div>
+      </article>
+      <article class="flujo-fila">
+        <div><span class="flujo-paso">1 · Tu orden</span><h3>Asistente Setter IA</h3><p>Cargás tus datos de venta reales y pegás el mensaje que te escribió el cliente.</p></div>
+        <div><span class="flujo-paso">2 · Motor Vortex IA</span><h3>Modo Vendedor</h3><p>Prepara una respuesta corta con tus precios y una pregunta para seguir la conversación.</p></div>
+        <div><span class="flujo-paso">3 · Captura real</span><button type="button" class="captura" data-grande="assets/capturas/cap_setter.png"><img src="assets/capturas/cap_setter.png" alt="Captura del Asistente Setter IA con una respuesta preparada" loading="lazy" width="2880" height="3668"></button><span class="pie-captura">Setter IA y conexión con tus redes</span></div>
+        <div><span class="flujo-paso">4 · Resultados</span><ul><li>Respuesta lista para revisar y corregir</li><li>Usa solo tus datos: no inventa precios</li><li>Tope de 30 mensajes por día</li><li>Vos decidís cuándo enviar</li></ul></div>
+      </article>
+      <article class="flujo-fila">
+        <div><span class="flujo-paso">1 · Tu orden</span><h3>Analizador Viral</h3><p>Pegás un enlace de TikTok, Reels o Shorts, o el texto del video.</p></div>
+        <div><span class="flujo-paso">2 · Motor Vortex IA</span><h3>Modo Analista</h3><p>Desarma el video: gancho, llamados, cierre y lo que le faltó.</p></div>
+        <div><span class="flujo-paso">3 · Captura real</span><button type="button" class="captura" data-grande="assets/capturas/cap_viral.png"><img src="assets/capturas/cap_viral.png" alt="Captura del Analizador Viral con gancho, hashtags y guion nuevo" loading="lazy" width="2880" height="4282"></button><span class="pie-captura">Analizador Viral (links y hashtags)</span></div>
+        <div><span class="flujo-paso">4 · Resultados</span><ul><li>Gancho, llamados y CTA detectados</li><li>Oportunidades de mejora</li><li>Hashtags virales y de nicho</li><li>Guion nuevo 100% original</li></ul></div>
+      </article>
+    </div>
+    <dialog class="visor" id="visor" aria-label="Captura ampliada"><button type="button" class="cerrar" id="visor-cerrar">Cerrar ✕</button><img id="visor-img" alt=""></dialog>
+  </section>
+
+  <section id="rinde" aria-labelledby="t-rinde">
+    <h2 id="t-rinde">¿Por qué VortexSuite Pro rinde desde el primer día?</h2>
+    <div class="valor">
+      <div class="tarjeta"><span class="grande">Horas libres</span><p>Un lote de 20 videos con guion, voz, música y subtítulos se arma en alrededor de media hora, mientras hacés otra cosa.</p></div>
+      <div class="tarjeta"><span class="grande">Desde 150.000 Gs</span><p>$15 USD por 30 días, sin cobros automáticos. La IA, las voces, la música y los subtítulos ya vienen incluidos.</p></div>
+      <div class="tarjeta"><span class="grande">Tu aliado</span><p>Para creadores, influencers, comercios, tiendas online, dropshipping y afiliados de infoproductos: cada rubro tiene su pack listo en un clic.</p></div>
+      <div class="tarjeta"><span class="grande">Listo para CapCut</span><p>Cada video sale en MP4 vertical 1080×1920: lo publicás tal cual o lo abrís en CapCut para darle tu toque final.</p></div>
+    </div>
+    <p class="nota">VortexSuite Pro te ayuda a producir más contenido en menos tiempo. Las ventas dependen de tu producto, tu contenido y tu mercado.</p>
   </section>
 
   <section id="tecnica" aria-labelledby="t-tecnica">
@@ -285,7 +366,7 @@ const CONFIG = {
         <h3>Básico</h3>
         <div class="precio">150.000 Gs</div>
         <p class="usd">$15 USD · licencia por 30 días · 1 PC</p>
-        <ul><li>Fábrica de videos, analizador viral, clonador y programador</li><li>Hasta 5 videos por día</li></ul>
+        <ul><li class="ia">Cerebro IA Dual gratis</li><li>Modo Influencer: pack listo y MP4 para CapCut</li><li>Asistente Setter IA (máx. 30 mensajes/día)</li><li>Fábrica en Lote: hasta 5 videos por lote y por día</li><li>Analizador viral, clonador y programador</li></ul>
         <button type="button" class="boton pagar-py">Pagar en Paraguay (Eko QR / Alias / Transferencia)</button>
         <a class="boton oscuro pagar-hotmart" href="#planes" target="_blank" rel="noopener">Pagar con Tarjeta / Exterior (Hotmart)</a>
       </article>
@@ -294,7 +375,7 @@ const CONFIG = {
         <h3>Estándar</h3>
         <div class="precio">250.000 Gs</div>
         <p class="usd">$29 USD · licencia por 30 días · 1 PC</p>
-        <ul><li>Todo lo del Básico</li><li>Videos sin límite diario (hasta 50 por lote)</li><li>Cola de publicación, 1 cuenta por red</li></ul>
+        <ul><li class="ia">Cerebro IA Dual gratis</li><li>Modo Influencer: pack listo y MP4 para CapCut</li><li>Asistente Setter IA (máx. 30 mensajes/día)</li><li>Fábrica en Lote: sin límite diario (hasta 50 por lote)</li><li>Cola de publicación, 1 cuenta por red</li></ul>
         <button type="button" class="boton pagar-py">Pagar en Paraguay (Eko QR / Alias / Transferencia)</button>
         <a class="boton oscuro pagar-hotmart" href="#planes" target="_blank" rel="noopener">Pagar con Tarjeta / Exterior (Hotmart)</a>
       </article>
@@ -302,7 +383,7 @@ const CONFIG = {
         <h3>Pro</h3>
         <div class="precio">400.000 Gs</div>
         <p class="usd">$49 USD · licencia por 30 días · 1 PC</p>
-        <ul><li>Todo lo del Estándar</li><li>Hasta 10 cuentas por red</li><li>Asistente de anuncios</li></ul>
+        <ul><li class="ia">Cerebro IA Dual gratis</li><li>Modo Influencer: pack listo y MP4 para CapCut</li><li>Asistente Setter IA (máx. 30 mensajes/día)</li><li>Fábrica en Lote: sin límite diario (hasta 50 por lote)</li><li>Hasta 10 cuentas por red y asistente de anuncios</li></ul>
         <button type="button" class="boton pagar-py">Pagar en Paraguay (Eko QR / Alias / Transferencia)</button>
         <a class="boton oscuro pagar-hotmart" href="#planes" target="_blank" rel="noopener">Pagar con Tarjeta / Exterior (Hotmart)</a>
       </article>
@@ -530,6 +611,16 @@ const CONFIG = {
   }
 
   cargar().catch(() => { $("foro-estado").textContent = "No pude cargar el foro en este momento. Probá más tarde o escribinos por WhatsApp."; });
+})();
+</script>
+<script>
+(() => {
+  const visor = document.getElementById("visor"), img = document.getElementById("visor-img");
+  document.querySelectorAll(".captura").forEach((b) => b.addEventListener("click", () => {
+    img.src = b.dataset.grande; img.alt = b.querySelector("img").alt; visor.showModal();
+  }));
+  document.getElementById("visor-cerrar").onclick = () => visor.close();
+  visor.addEventListener("click", (e) => { if (e.target === visor) visor.close(); });
 })();
 </script>
 </body>
