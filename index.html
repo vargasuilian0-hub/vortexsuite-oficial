@@ -15,6 +15,10 @@ const CONFIG = {
   // WhatsApp que recibe comprobantes (código de país, sin + ni espacios).
   WHATSAPP: "595987469038",
 
+  // Foro y novedades: salen de los Issues de este repositorio de GitHub.
+  FORO_REPO: "vargasuilian0-hub/vortexsuite-oficial",
+  FUNDADOR:  "vargasuilian0-hub",   // solo sus respuestas y novedades llevan el sello
+
   // Instalador publicado en GitHub Releases.
   DESCARGA: "https://github.com/vargasuilian0-hub/vortexsuite-oficial/releases/latest/download/VortexSuite_Pro_Setup.exe",
 
@@ -139,6 +143,19 @@ const CONFIG = {
   .error { color:#fca5a5; font-size:13.5px; margin-top:6px; min-height:1.2em; }
   .dentro .boton.verde { width:100%; margin-top:6px; }
 
+  /* Foro y novedades */
+  details { background:var(--panel); border:1px solid var(--borde); border-radius:12px; padding:13px 16px; margin-bottom:9px; }
+  summary { cursor:pointer; font-weight:700; color:var(--hueso); }
+  details p { color:var(--suave); margin-top:8px; font-size:14.5px; }
+  .titulillo { color:var(--hueso); margin:24px 0 8px; font-size:17px; }
+  .entrada { background:var(--panel); border:1px solid var(--borde); border-radius:14px; padding:16px; margin-bottom:12px; overflow-wrap:anywhere; }
+  .entrada h4 { color:var(--hueso); font-size:16px; }
+  .entrada small { color:var(--suave); font-size:12.5px; }
+  .entrada .texto { white-space:pre-wrap; margin-top:7px; font-size:14.5px; }
+  .respuesta { display:flex; gap:12px; margin-top:12px; padding:12px; border:1px solid var(--rojo); border-radius:12px; background:var(--panel2); }
+  .respuesta img { flex:none; width:44px; height:44px; border-radius:50%; object-fit:cover; border:2px solid var(--rojo); }
+  .fundador { display:inline-block; margin-left:7px; background:var(--rojo); color:var(--hueso); font-size:11px; font-weight:800; border-radius:999px; padding:1px 9px; }
+
   footer { margin-top:44px; border-top:1px solid var(--borde); padding:26px 0 46px; color:var(--suave); font-size:13.5px; }
   footer p + p { margin-top:9px; }
   [hidden] { display:none !important; }
@@ -150,7 +167,7 @@ const CONFIG = {
 <header class="barra">
   <div class="caja">
     <a class="marca" href="#inicio"><img src="assets/icono.png" alt="">VortexSuite Pro</a>
-    <nav aria-label="Secciones"><a href="#video">Presentación</a><a href="#tecnica">Información</a><a href="#instalacion">Instalación</a><a href="#planes">Planes</a></nav>
+    <nav aria-label="Secciones"><a href="#video">Presentación</a><a href="#tecnica">Información</a><a href="#instalacion">Instalación</a><a href="#planes">Planes</a><a href="#foro">Foro</a></nav>
   </div>
 </header>
 
@@ -286,10 +303,37 @@ const CONFIG = {
     <p class="nota">Sin cobros automáticos. En Hotmart el precio final es el que muestra su página.</p>
   </section>
 
+  <section id="novedades" aria-labelledby="t-novedades" hidden>
+    <h2 id="t-novedades">Novedades</h2>
+    <div id="lista-novedades"></div>
+  </section>
+
+  <section id="foro" aria-labelledby="t-foro">
+    <h2 id="t-foro">Foro de Consultas y Soporte</h2>
+    <details><summary>¿Qué necesito para usarlo?</summary><p>Una PC con Windows 10 u 11 de 64 bits e internet. No hace falta instalar Python ni FFmpeg.</p></details>
+    <details><summary>Windows me muestra un aviso al instalar</summary><p>El instalador todavía no tiene firma digital. En el aviso «Windows protegió su PC» tocá «Más información» y «Ejecutar de todas formas». Si dice «Control inteligente de aplicaciones», escribinos antes de pagar; no apagues protecciones.</p></details>
+    <details><summary>¿Cuándo pago?</summary><p>En la compra directa pagás cuando el programa ya abre en tu PC. En Hotmart pagás allí, recibís una clave de 7 días mientras corre la garantía y después la de tu plan.</p></details>
+    <details><summary>¿Puedo usar la licencia en dos computadoras?</summary><p>No: cada licencia es para una sola PC. Si cambiás de equipo o reinstalás Windows, escribinos.</p></details>
+    <details><summary>¿Garantiza ventas o viralidad?</summary><p>No. Ayuda a producir más videos con tus propios clips; los resultados dependen de tu producto, tu contenido y tu mercado.</p></details>
+    <details><summary>¿Puedo arrepentirme?</summary><p>Sí, dentro de los 7 días corridos o 5 días hábiles desde que recibís la clave, según la ley. El detalle está en las <a href="assets/condiciones.pdf">condiciones de venta</a>.</p></details>
+
+    <div class="tarjeta" style="margin-top:14px">
+      <h3>Hacé tu consulta</h3>
+      <p>El foro es público. No pongas teléfono, correo, código HWID, clave ni datos de pago.</p>
+      <div class="dos" style="margin-top:12px">
+        <a class="boton" id="nueva-consulta" href="https://github.com/vargasuilian0-hub/vortexsuite-oficial/issues/new?template=consulta.yml" target="_blank" rel="noopener">Publicar en el foro (cuenta gratis de GitHub)</a>
+        <a class="boton verde" id="consulta-wa" href="https://wa.me/595987469038" target="_blank" rel="noopener">Preguntar por WhatsApp (sin cuenta)</a>
+      </div>
+    </div>
+    <h3 class="titulillo">Consultas respondidas</h3>
+    <p class="ayuda" id="foro-estado" role="status">Cargando el foro…</p>
+    <div id="lista-consultas"></div>
+  </section>
+
   <footer>
     <p><strong>Vende:</strong> Uilian Vargas · RUC 6516425-3 · Coronel Oviedo, Paraguay · <a href="mailto:vargasuilian0@gmail.com">vargasuilian0@gmail.com</a> · WhatsApp <a href="https://wa.me/595973652403" target="_blank" rel="noopener">0973 652 403</a> / <a href="https://wa.me/595987469038" target="_blank" rel="noopener">0987 469 038</a></p>
     <p><a href="assets/condiciones.pdf">Condiciones de venta, garantía y arrepentimiento (PDF)</a></p>
-    <p><strong>Privacidad:</strong> esta página no usa cookies propias ni guarda lo que escribís; el código que pegás solo se usa en tu dispositivo para armar el mensaje de WhatsApp. Si nos escribís, usamos tus datos para responderte, venderte y darte soporte, y no los vendemos. GitHub, que aloja la página, puede registrar datos técnicos de tu visita.</p>
+    <p><strong>Privacidad:</strong> esta página no usa cookies propias ni guarda lo que escribís; el código que pegás solo se usa en tu dispositivo para armar el mensaje de WhatsApp. Si nos escribís, usamos tus datos para responderte, venderte y darte soporte, y no los vendemos. GitHub, que aloja la página y el foro, puede registrar datos técnicos de tu visita; lo que publiques en el foro queda público con tu usuario de GitHub.</p>
   </footer>
 </main>
 
@@ -403,6 +447,82 @@ const CONFIG = {
       "Te adjunto el comprobante en este chat."
     ].join("\n"));
   });
+})();
+
+/* Foro y novedades: se leen de la API pública de GitHub. Todo texto ajeno entra como texto, nunca como HTML. */
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const API = `https://api.github.com/repos/${CONFIG.FORO_REPO}`;
+  const FOTO = /<!--vx-foto:(data:image\/jpeg;base64,[A-Za-z0-9+/=]+)-->/;
+  const limpiar = (t) => String(t || "").replace(/<!--[\s\S]*?-->/g, "").replace(/^###\s+Tu consulta\s*/i, "").trim();
+  const fecha = (iso) => new Date(iso).toLocaleDateString("es-PY", { day: "2-digit", month: "short", year: "numeric" });
+  const crear = (etiqueta, clase, texto) => {
+    const e = document.createElement(etiqueta);
+    if (clase) e.className = clase;
+    if (texto !== undefined) e.textContent = texto;
+    return e;
+  };
+  $("nueva-consulta").href = `https://github.com/${CONFIG.FORO_REPO}/issues/new?template=consulta.yml`;
+  $("consulta-wa").href = `https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent("Hola, tengo una consulta sobre VortexSuite Pro: ")}`;
+
+  async function pedir(ruta) {
+    const clave = `foro:${ruta}`;
+    try {
+      const g = JSON.parse(sessionStorage.getItem(clave));
+      if (g && Date.now() - g.t < 180000) return g.datos;
+    } catch { /* sin copia guardada */ }
+    const r = await fetch(API + ruta, { headers: { Accept: "application/vnd.github+json" } });
+    if (!r.ok) throw new Error(r.status);
+    const datos = await r.json();
+    try { sessionStorage.setItem(clave, JSON.stringify({ t: Date.now(), datos })); } catch { /* sin espacio */ }
+    return datos;
+  }
+
+  async function cargar() {
+    const [issues, comentarios] = await Promise.all([
+      pedir("/issues?state=all&per_page=100&sort=created&direction=desc"),
+      pedir("/issues/comments?per_page=100&sort=created&direction=desc")
+    ]);
+    const propio = (x) => x.user && x.user.login === CONFIG.FUNDADOR;
+    const con = (i, nombre) => i.labels.some((l) => l.name === nombre);
+    const reales = issues.filter((i) => !i.pull_request);
+    const perfil = reales.find((i) => propio(i) && con(i, "perfil"));
+    const foto = (perfil && (FOTO.exec(perfil.body || "") || [])[1]) || "assets/icono.png";
+
+    const novedades = reales.filter((i) => propio(i) && con(i, "novedad") && i.state === "open").slice(0, 5);
+    $("novedades").hidden = !novedades.length;
+    $("lista-novedades").replaceChildren(...novedades.map((n) => {
+      const c = crear("article", "entrada");
+      c.append(crear("h4", "", n.title), crear("small", "", fecha(n.created_at)), crear("p", "texto", limpiar(n.body)));
+      return c;
+    }));
+
+    // Solo se muestran las consultas que el fundador ya respondió: así no aparece spam en la página.
+    const tarjetas = reales.filter((i) => con(i, "consulta") && !con(i, "oculta")).map((i) => {
+      const respuestas = comentarios.filter((c) => propio(c) && c.issue_url.endsWith(`/issues/${i.number}`))
+        .sort((a, b) => a.created_at.localeCompare(b.created_at));
+      if (!respuestas.length) return null;
+      const c = crear("article", "entrada");
+      c.append(crear("h4", "", i.title.replace(/^\[Consulta\]\s*/i, "") || "Consulta"),
+        crear("small", "", `${i.user.login} · ${fecha(i.created_at)}`), crear("p", "texto", limpiar(i.body)));
+      respuestas.forEach((r) => {
+        const caja = crear("div", "respuesta"), cuerpo = crear("div"), firma = crear("div");
+        const img = crear("img");
+        img.src = foto;
+        img.alt = "Giovani Vargas";
+        firma.append(crear("strong", "", "Giovani Vargas"), crear("span", "fundador", "★ Fundador"));
+        cuerpo.append(firma, crear("small", "", fecha(r.created_at)), crear("p", "texto", limpiar(r.body)));
+        caja.append(img, cuerpo);
+        c.append(caja);
+      });
+      return c;
+    }).filter(Boolean);
+    $("lista-consultas").replaceChildren(...tarjetas.slice(0, 30));
+    $("foro-estado").textContent = tarjetas.length ? "" : "Todavía no hay consultas respondidas. Podés hacer la primera.";
+  }
+
+  cargar().catch(() => { $("foro-estado").textContent = "No pude cargar el foro en este momento. Probá más tarde o escribinos por WhatsApp."; });
 })();
 </script>
 </body>

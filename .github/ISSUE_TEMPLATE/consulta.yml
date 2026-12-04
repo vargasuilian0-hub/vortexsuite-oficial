@@ -1,0 +1,14 @@
+name: Consulta o soporte
+description: Preguntá sobre VortexSuite Pro
+title: "[Consulta] "
+labels: ["consulta"]
+body:
+  - type: markdown
+    attributes:
+      value: "Este foro es **público**. No pongas teléfono, correo, código HWID, clave ni datos de pago."
+  - type: textarea
+    id: consulta
+    attributes:
+      label: Tu consulta
+    validations:
+      required: true
