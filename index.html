@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<script>
+/* =====================================================================
+   CONFIGURACIÓN · editá solo este bloque
+   ===================================================================== */
+const CONFIG = {
+  // Links de pago de Hotmart. Si dejás uno vacío, ese botón abre WhatsApp para pedirlo.
+  HOTMART_BASICO:   "https://pay.hotmart.com/G108785744P",
+  HOTMART_ESTANDAR: "",
+  HOTMART_PRO:      "",
+
+  // WhatsApp que recibe comprobantes (código de país, sin + ni espacios).
+  WHATSAPP: "595987469038",
+
+  // Instalador publicado en GitHub Releases.
+  DESCARGA: "https://github.com/vargasuilian0-hub/vortexsuite-oficial/releases/latest/download/VortexSuite_Pro_Setup.exe",
+
+  // Datos del instalador publicado. Si quedan vacíos, la página no los muestra.
+  TAMANO:   "235 MB",
+  SHA256:   "3ede726d9d293aa10343b0aec0cff810861ad0c17c86a5459195b6105b2dac85",
+  ANALISIS: "Analizado con Microsoft Defender el 03/12/2026: sin amenazas"
+};
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VortexSuite Pro para Windows · Descarga oficial</title>
+<meta name="description" content="VortexSuite Pro para Windows 10 y 11: arma videos verticales con tus clips, con guion, voz y subtítulos. Descarga oficial de VortexSuite Labs (Paraguay).">
+<link rel="icon" type="image/png" href="assets/icono.png">
+<link rel="canonical" href="https://vortexsuite.site/">
+<meta property="og:title" content="VortexSuite Pro para Windows">
+<meta property="og:description" content="Videos verticales con guion, voz y subtítulos desde tu PC.">
+<meta property="og:image" content="https://vortexsuite.site/assets/demo_portada.jpg">
+<meta property="og:url" content="https://vortexsuite.site/">
+<style>
+  :root { --fondo:#0d0f12; --panel:#15181d; --panel2:#1b1f26; --borde:#272c35; --texto:#ece8e1; --suave:#a8adb7;
+          --rojo:#b91c1c; --rojo2:#dc2626; --hueso:#f7f4ee; --verde:#15803d; --verde2:#16a34a; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--fondo); color:var(--texto); font:16px/1.55 "Segoe UI",system-ui,-apple-system,sans-serif; color-scheme:dark; }
+  a { color:var(--hueso); }
+  .caja { max-width:960px; margin:0 auto; padding:0 18px; }
+  .barra { border-bottom:3px solid var(--rojo); background:var(--panel); }
+  .barra .caja { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; padding-top:12px; padding-bottom:12px; }
+  .marca { display:flex; align-items:center; gap:10px; font-weight:800; font-size:19px; text-decoration:none; }
+  .marca img { width:30px; height:30px; }
+  nav a { color:var(--suave); text-decoration:none; font-size:14.5px; margin-right:16px; }
+  nav a:last-child { margin-right:0; }
+  nav a:hover { color:var(--hueso); }
+  section { margin-top:34px; }
+  h2 { font-size:22px; color:var(--hueso); border-left:4px solid var(--rojo); padding-left:12px; margin-bottom:16px; }
+  .tarjeta { background:var(--panel); border:1px solid var(--borde); border-radius:16px; padding:22px; }
+
+  /* Ficha principal */
+  .ficha { margin-top:26px; border-top:4px solid var(--rojo); }
+  .ficha-alta { display:flex; gap:22px; align-items:center; }
+  .ficha-alta > img { width:104px; height:104px; flex:none; }
+  h1 { font-size:clamp(24px,4.6vw,36px); line-height:1.15; color:var(--hueso); }
+  .sub { color:var(--suave); margin-top:4px; }
+  .sello { display:inline-flex; align-items:center; gap:7px; margin-top:10px; background:rgba(22,163,74,.14); border:1px solid var(--verde2);
+           color:#86efac; font-weight:700; font-size:13.5px; border-radius:999px; padding:4px 12px; }
+  .sello svg { width:15px; height:15px; flex:none; }
+  .detalle-sello { display:block; color:var(--suave); font-size:12.5px; margin-top:5px; }
+  .boton { display:inline-flex; justify-content:center; align-items:center; gap:10px; border:0; cursor:pointer; text-decoration:none; text-align:center;
+           font:700 15px/1.3 inherit; font-family:inherit; border-radius:11px; padding:13px 18px; background:var(--rojo); color:var(--hueso); }
+  .boton:hover { background:var(--rojo2); }
+  .boton.oscuro { background:#07080a; border:1px solid #3a404c; }
+  .boton.oscuro:hover { border-color:var(--hueso); background:#07080a; }
+  .boton.verde { background:var(--verde); }
+  .boton.verde:hover { background:var(--verde2); }
+  .boton.grande { width:100%; font-size:clamp(15.5px,2.6vw,19px); padding:19px 18px; margin-top:20px; box-shadow:0 10px 28px rgba(185,28,28,.35); }
+  .boton.grande svg { width:24px; height:24px; flex:none; }
+  :focus-visible { outline:3px solid #fca5a5; outline-offset:2px; }
+  .nota { color:var(--suave); font-size:13.5px; margin-top:10px; text-align:center; }
+
+  /* Video */
+  .marco { background:linear-gradient(135deg,var(--rojo),#5f0f0f); padding:6px; border-radius:18px; box-shadow:0 16px 40px rgba(0,0,0,.45); }
+  .marco video { display:block; width:100%; aspect-ratio:16/9; background:#000; border-radius:13px; }
+
+  /* Tabla técnica */
+  table { width:100%; border-collapse:collapse; background:var(--panel); border:1px solid var(--borde); border-radius:14px; overflow:hidden; }
+  th, td { text-align:left; padding:12px 16px; border-bottom:1px solid var(--borde); vertical-align:top; font-size:15px; }
+  tr:last-child th, tr:last-child td { border-bottom:0; }
+  th { color:var(--suave); font-weight:600; width:38%; }
+  td { color:var(--hueso); overflow-wrap:anywhere; }
+  .huella { font:12.5px/1.5 Consolas,monospace; }
+
+  .dos { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:14px; }
+  .tarjeta h3 { color:var(--hueso); font-size:18px; margin-bottom:8px; }
+  .tarjeta p, .tarjeta li { color:var(--suave); font-size:14.5px; }
+  .tarjeta ul { margin:8px 0 0 18px; }
+  .tarjeta p + p { margin-top:9px; }
+
+  /* Guía de instalación: ilustraciones del aviso de Windows */
+  .aviso-win { background:#0b5394; color:#fff; border-radius:12px; padding:18px; display:flex; flex-direction:column; min-height:235px; }
+  .aviso-win b { font-size:19px; font-weight:600; display:block; margin-bottom:8px; }
+  .aviso-win p { font-size:13.5px; opacity:.93; }
+  .aviso-win .pie { margin-top:auto; display:flex; justify-content:flex-end; flex-wrap:wrap; gap:8px; padding-top:14px; }
+  .falso { border:1px solid rgba(255,255,255,.65); border-radius:3px; padding:6px 12px; font-size:13px; }
+  .tocar { outline:3px solid #fde047; outline-offset:4px; border-radius:3px; background:rgba(253,224,71,.18); font-weight:700; }
+  .enlace-falso { display:inline-block; text-decoration:underline; margin-top:10px; padding:2px 4px; font-size:14px; align-self:flex-start; }
+  .paso { display:flex; gap:10px; align-items:center; margin-bottom:10px; color:var(--hueso); font-weight:700; }
+  .num { flex:none; width:30px; height:30px; border-radius:50%; background:var(--rojo); display:grid; place-items:center; font-weight:800; }
+  .alerta { margin-top:14px; background:#2a1316; border:1px solid var(--rojo); border-radius:12px; padding:15px 17px; font-size:14.5px; }
+
+  /* Planes */
+  .camino { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:10px; margin-bottom:18px; list-style:none; }
+  .camino li { background:var(--panel2); border:1px solid var(--borde); border-radius:12px; padding:12px 14px; font-size:14px; color:var(--suave); }
+  .camino b { display:block; color:var(--hueso); }
+  .planes { display:grid; grid-template-columns:repeat(auto-fit,minmax(255px,1fr)); gap:16px; align-items:stretch; }
+  .plan { position:relative; display:flex; flex-direction:column; }
+  .plan.destacado { border-color:var(--rojo); box-shadow:0 0 0 2px var(--rojo); }
+  .cinta { position:absolute; top:-12px; right:16px; background:var(--rojo); color:var(--hueso); font-size:12px; font-weight:800; border-radius:999px; padding:3px 12px; }
+  .precio { font-size:31px; font-weight:800; color:var(--hueso); margin-top:2px; }
+  .usd { color:var(--suave); font-size:14.5px; }
+  .plan ul { flex:1; margin-bottom:16px; }
+  .plan .boton { width:100%; margin-top:9px; font-size:14px; }
+
+  /* Ventana de pago */
+  dialog { width:min(520px,calc(100% - 20px)); max-height:calc(100% - 20px); margin:auto; background:var(--panel); color:var(--texto);
+           border:1px solid var(--rojo); border-radius:16px; padding:0; }
+  dialog::backdrop { background:rgba(0,0,0,.78); }
+  .dentro { padding:20px; }
+  .titulo-pago { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; margin-bottom:12px; }
+  .titulo-pago h2 { margin:0; font-size:19px; }
+  .cerrar { background:none; border:1px solid var(--borde); color:var(--hueso); border-radius:9px; width:36px; height:36px; font-size:20px; cursor:pointer; flex:none; }
+  .qr { display:block; width:min(300px,100%); margin:0 auto; border-radius:12px; }
+  .dentro h3 { font-size:15.5px; color:var(--hueso); margin:18px 0 8px; }
+  .dato { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid var(--borde); }
+  .dato span { display:block; color:var(--suave); font-size:12.5px; }
+  .dato strong { color:var(--hueso); font-size:16px; overflow-wrap:anywhere; }
+  .copiar { flex:none; background:var(--panel2); border:1px solid #3a404c; color:var(--hueso); border-radius:8px; padding:7px 11px; font:600 13px inherit; font-family:inherit; cursor:pointer; }
+  .copiar:hover { border-color:var(--rojo2); }
+  .copiar.listo { background:var(--verde); border-color:var(--verde2); }
+  label { display:block; font-weight:700; color:var(--hueso); margin:18px 0 6px; font-size:14.5px; }
+  input { width:100%; background:var(--fondo); border:1px solid #3a404c; color:var(--hueso); border-radius:9px; padding:12px; font:16px Consolas,monospace; text-transform:uppercase; }
+  .ayuda { color:var(--suave); font-size:13px; margin-top:6px; }
+  .error { color:#fca5a5; font-size:13.5px; margin-top:6px; min-height:1.2em; }
+  .dentro .boton.verde { width:100%; margin-top:6px; }
+
+  footer { margin-top:44px; border-top:1px solid var(--borde); padding:26px 0 46px; color:var(--suave); font-size:13.5px; }
+  footer p + p { margin-top:9px; }
+  [hidden] { display:none !important; }
+  @media (max-width:560px) { .ficha-alta { flex-direction:column; text-align:center; } th, td { display:block; width:100%; } th { padding-bottom:0; border-bottom:0; } td { padding-top:3px; } }
+</style>
+</head>
+<body>
+
+<header class="barra">
+  <div class="caja">
+    <a class="marca" href="#inicio"><img src="assets/icono.png" alt="">VortexSuite Pro</a>
+    <nav aria-label="Secciones"><a href="#video">Presentación</a><a href="#tecnica">Información</a><a href="#instalacion">Instalación</a><a href="#planes">Planes</a></nav>
+  </div>
+</header>
+
+<main class="caja" id="inicio">
+
+  <section class="tarjeta ficha" aria-labelledby="titulo">
+    <div class="ficha-alta">
+      <img src="assets/icono.png" alt="Ícono rojo de VortexSuite Pro" width="104" height="104">
+      <div>
+        <h1 id="titulo">VortexSuite Pro para Windows</h1>
+        <p class="sub">v1.0.0 · VortexSuite Labs (Paraguay)</p>
+        <div id="verificado" hidden>
+          <span class="sello">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.4 8-8 9-4.600-1-8-4-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg>
+            Verificado · Libre de malware
+          </span>
+          <span class="detalle-sello" id="detalle-analisis"></span>
+        </div>
+      </div>
+    </div>
+    <a class="boton grande" id="descargar" href="https://github.com/vargasuilian0-hub/vortexsuite-oficial/releases/latest/download/VortexSuite_Pro_Setup.exe">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg>
+      Descargar Última Versión (VortexSuite_Pro_Setup.exe)
+    </a>
+    <p class="nota">Ya trae todo adentro: no hace falta instalar Python ni FFmpeg. La descarga es libre; para usarlo necesitás una licencia.<span id="peso"></span></p>
+  </section>
+
+  <section id="video" aria-labelledby="t-video">
+    <h2 id="t-video">Video de presentación</h2>
+    <div class="marco">
+      <video controls playsinline preload="metadata" poster="assets/demo_portada.jpg">
+        <source src="assets/demo_vortex.mp4" type="video/mp4">
+        Tu navegador no puede mostrar el video. <a href="assets/demo_vortex.mp4">Abrilo acá</a>.
+      </video>
+    </div>
+  </section>
+
+  <section id="tecnica" aria-labelledby="t-tecnica">
+    <h2 id="t-tecnica">Información técnica</h2>
+    <table>
+      <tr><th scope="row">Nombre del paquete</th><td>VortexSuite_Pro_Setup.exe</td></tr>
+      <tr><th scope="row">Sistema operativo</th><td>Windows 10 / 11 - 64 bits</td></tr>
+      <tr><th scope="row">Idioma</th><td>Español</td></tr>
+      <tr><th scope="row">Licencia</th><td>Activación por Código Único</td></tr>
+      <tr><th scope="row">Versión</th><td>1.0.0</td></tr>
+      <tr><th scope="row">Fecha</th><td>03 dic. 2026</td></tr>
+      <tr id="fila-tamano" hidden><th scope="row">Tamaño de la descarga</th><td id="tamano"></td></tr>
+      <tr id="fila-huella" hidden><th scope="row">Huella SHA-256</th><td class="huella" id="huella"></td></tr>
+      <tr><th scope="row">Necesita</th><td>Internet (activación, voz e IA) y alrededor de 1 GB libre en el disco</td></tr>
+    </table>
+  </section>
+
+  <section class="dos" aria-label="Sobre VortexSuite">
+    <div class="tarjeta">
+      <h3>Quiénes Somos</h3>
+      <p>VortexSuite Labs es la marca con la que Uilian Vargas desarrolla y vende VortexSuite Pro desde Coronel Oviedo, Paraguay.</p>
+      <p>Hacemos una herramienta de escritorio para producir contenido: ponés tus propios clips, contás qué vendés y el programa arma videos verticales con guion, voz y subtítulos. No prometemos viralidad ni ventas.</p>
+    </div>
+    <div class="tarjeta">
+      <h3>Nuestro Alcance</h3>
+      <ul>
+        <li>Para creadores, tiendas online, dropshipping, productos físicos e infoproductos.</li>
+        <li>En Paraguay: pago por QR, alias o transferencia.</li>
+        <li>Desde el exterior: pago con tarjeta por Hotmart.</li>
+        <li>Soporte por WhatsApp para instalar y usar el programa, las 24 horas.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="instalacion" aria-labelledby="t-instalacion">
+    <h2 id="t-instalacion">Guía Visual de Instalación en 2 Clics</h2>
+    <p class="nota" style="text-align:left;margin:0 0 14px">El instalador todavía no tiene firma digital, así que Windows puede mostrar el aviso azul de SmartScreen. Descargalo solo desde esta página. Las imágenes son ilustraciones del aviso.</p>
+    <div class="dos">
+      <div>
+        <div class="paso"><span class="num">1</span> Tocá «Más información»</div>
+        <div class="aviso-win" role="img" aria-label="Ilustración: en el aviso Windows protegió su PC se toca Más información">
+          <b>Windows protegió su PC</b>
+          <p>SmartScreen de Microsoft Defender impidió el inicio de una aplicación no reconocida.</p>
+          <span class="enlace-falso tocar">Más información</span>
+          <div class="pie"><span class="falso">No ejecutar</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="paso"><span class="num">2</span> Tocá «Ejecutar de todas formas»</div>
+        <div class="aviso-win" role="img" aria-label="Ilustración: luego se toca Ejecutar de todas formas">
+          <b>Windows protegió su PC</b>
+          <p>Aplicación: VortexSuite_Pro_Setup.exe<br>Editor: Editor desconocido</p>
+          <div class="pie"><span class="falso tocar">Ejecutar de todas formas</span><span class="falso">No ejecutar</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="alerta">
+      <strong>¿El aviso dice «Control inteligente de aplicaciones»?</strong> Ese es otro bloqueo de Windows 11 y no tiene botón para continuar. No hace falta que apagues las protecciones de tu computadora:
+      <a id="consulta-bloqueo" href="https://wa.me/595987469038?text=Hola%2C%20Windows%20me%20bloquea%20el%20instalador%20de%20VortexSuite%20Pro%20con%20el%20Control%20inteligente%20de%20aplicaciones." target="_blank" rel="noopener">escribinos antes de pagar</a>.
+    </div>
+  </section>
+
+  <section id="planes" aria-labelledby="t-planes">
+    <h2 id="t-planes">Planes y Métodos de Pago</h2>
+    <ol class="camino">
+      <li><b>1. Descargá e instalá</b>Probá primero que abra en tu PC.</li>
+      <li><b>2. Copiá tu Código Único</b>Aparece en la pantalla de activación.</li>
+      <li><b>3. Pagá tu plan</b>Mandá el comprobante y el código.</li>
+      <li><b>4. Activá</b>Te enviamos la clave por WhatsApp.</li>
+    </ol>
+    <div class="planes">
+      <article class="tarjeta plan" data-plan="basico">
+        <h3>Básico</h3>
+        <div class="precio">150.000 Gs</div>
+        <p class="usd">$15 USD · licencia por 30 días · 1 PC</p>
+        <ul><li>Fábrica de videos, analizador viral, clonador y programador</li><li>Hasta 5 videos por día</li></ul>
+        <button type="button" class="boton pagar-py">Pagar en Paraguay (Eko QR / Alias / Transferencia)</button>
+        <a class="boton oscuro pagar-hotmart" href="#planes" target="_blank" rel="noopener">Pagar con Tarjeta / Exterior (Hotmart)</a>
+      </article>
+      <article class="tarjeta plan destacado" data-plan="estandar">
+        <span class="cinta">Más Vendido</span>
+        <h3>Estándar</h3>
+        <div class="precio">250.000 Gs</div>
+        <p class="usd">$29 USD · licencia por 30 días · 1 PC</p>
+        <ul><li>Todo lo del Básico</li><li>Videos sin límite diario (hasta 50 por lote)</li><li>Cola de publicación, 1 cuenta por red</li></ul>
+        <button type="button" class="boton pagar-py">Pagar en Paraguay (Eko QR / Alias / Transferencia)</button>
+        <a class="boton oscuro pagar-hotmart" href="#planes" target="_blank" rel="noopener">Pagar con Tarjeta / Exterior (Hotmart)</a>
+      </article>
+      <article class="tarjeta plan" data-plan="pro">
+        <h3>Pro</h3>
+        <div class="precio">400.000 Gs</div>
+        <p class="usd">$49 USD · licencia por 30 días · 1 PC</p>
+        <ul><li>Todo lo del Estándar</li><li>Hasta 10 cuentas por red</li><li>Asistente de anuncios</li></ul>
+        <button type="button" class="boton pagar-py">Pagar en Paraguay (Eko QR / Alias / Transferencia)</button>
+        <a class="boton oscuro pagar-hotmart" href="#planes" target="_blank" rel="noopener">Pagar con Tarjeta / Exterior (Hotmart)</a>
+      </article>
+    </div>
+    <p class="nota">Sin cobros automáticos. En Hotmart el precio final es el que muestra su página.</p>
+  </section>
+
+  <footer>
+    <p><strong>Vende:</strong> Uilian Vargas · RUC 6516425-3 · Coronel Oviedo, Paraguay · <a href="mailto:vargasuilian0@gmail.com">vargasuilian0@gmail.com</a> · WhatsApp <a href="https://wa.me/595973652403" target="_blank" rel="noopener">0973 652 403</a> / <a href="https://wa.me/595987469038" target="_blank" rel="noopener">0987 469 038</a></p>
+    <p><a href="assets/condiciones.pdf">Condiciones de venta, garantía y arrepentimiento (PDF)</a></p>
+    <p><strong>Privacidad:</strong> esta página no usa cookies propias ni guarda lo que escribís; el código que pegás solo se usa en tu dispositivo para armar el mensaje de WhatsApp. Si nos escribís, usamos tus datos para responderte, venderte y darte soporte, y no los vendemos. GitHub, que aloja la página, puede registrar datos técnicos de tu visita.</p>
+  </footer>
+</main>
+
+<dialog id="pago" aria-labelledby="pago-titulo">
+  <div class="dentro">
+    <div class="titulo-pago">
+      <h2 id="pago-titulo">Pago en Paraguay</h2>
+      <button type="button" class="cerrar" id="cerrar" aria-label="Cerrar">×</button>
+    </div>
+    <img class="qr" id="qr" src="assets/qr_eko_basico.png" alt="Código QR de pago">
+    <p class="ayuda" style="text-align:center">Escanealo desde la app de tu banco y confirmá que el monto y el titular coincidan. Si el QR no funciona, pagá con los datos de abajo.</p>
+
+    <h3>Datos para Transferencia o Alias (si no escaneás QR)</h3>
+    <div class="dato"><div><span>Entidad</span><strong>Banco Familiar / Eko</strong></div><button type="button" class="copiar" data-copiar="Banco Familiar / Eko">Copiar</button></div>
+    <div class="dato"><div><span>Titular</span><strong>Uilian Giovani Vargas</strong></div><button type="button" class="copiar" data-copiar="Uilian Giovani Vargas">Copiar</button></div>
+    <div class="dato"><div><span>Alias / N° de Cédula</span><strong>6516425</strong></div><button type="button" class="copiar" data-copiar="6516425">Copiar Alias</button></div>
+    <div class="dato"><div><span>Cuenta desde Banco Familiar</span><strong>81-62197</strong></div><button type="button" class="copiar" data-copiar="81-62197">Copiar</button></div>
+    <div class="dato"><div><span>Cuenta desde otros bancos (SIPAP)</span><strong>8162197</strong></div><button type="button" class="copiar" data-copiar="8162197">Copiar</button></div>
+    <div class="dato"><div><span>Monto exacto</span><strong id="monto">150.000 Gs</strong></div><button type="button" class="copiar" id="copiar-monto" data-copiar="150000">Copiar</button></div>
+
+    <label for="hwid">Tu Código Único (HWID)</label>
+    <input id="hwid" autocomplete="off" spellcheck="false" maxlength="40" placeholder="XXXX-XXXX-XXXX-XXXX">
+    <p class="ayuda">Lo ves al abrir VortexSuite Pro, en la pantalla de activación.</p>
+    <p class="error" id="error" role="alert"></p>
+    <a class="boton verde" id="enviar" href="https://wa.me/595987469038" target="_blank" rel="noopener">Enviar Comprobante y Código a WhatsApp</a>
+    <p class="ayuda">Se abre WhatsApp con el mensaje escrito. Adjuntá ahí la foto del comprobante y tocá enviar.</p>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  "use strict";
+  const PLANES = {
+    basico:   { nombre: "Básico",   gs: "150.000", usd: 15, qr: "assets/qr_eko_basico.png",   hotmart: CONFIG.HOTMART_BASICO },
+    estandar: { nombre: "Estándar", gs: "250.000", usd: 29, qr: "assets/qr_eko_estandar.png", hotmart: CONFIG.HOTMART_ESTANDAR },
+    pro:      { nombre: "Pro",      gs: "400.000", usd: 49, qr: "assets/qr_eko_pro.png",      hotmart: CONFIG.HOTMART_PRO }
+  };
+  const $ = (id) => document.getElementById(id);
+  const whatsapp = (texto) => `https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(texto)}`;
+
+  $("descargar").href = CONFIG.DESCARGA;
+  if (CONFIG.ANALISIS) { $("verificado").hidden = false; $("detalle-analisis").textContent = CONFIG.ANALISIS; }
+  if (CONFIG.TAMANO) { $("fila-tamano").hidden = false; $("tamano").textContent = CONFIG.TAMANO; $("peso").textContent = ` Pesa ${CONFIG.TAMANO}.`; }
+  if (CONFIG.SHA256) { $("fila-huella").hidden = false; $("huella").textContent = CONFIG.SHA256; }
+
+  let actual = PLANES.basico;
+  const ventana = $("pago");
+
+  document.querySelectorAll(".plan").forEach((tarjeta) => {
+    const plan = PLANES[tarjeta.dataset.plan];
+    tarjeta.querySelector(".pagar-hotmart").href = /^https:\/\//.test(plan.hotmart) ? plan.hotmart
+      : whatsapp(`Hola, quiero pagar el plan ${plan.nombre} de VortexSuite Pro ($${plan.usd} USD) con tarjeta. ¿Me pasás el link de Hotmart?`);
+    tarjeta.querySelector(".pagar-py").addEventListener("click", () => {
+      actual = plan;
+      $("pago-titulo").textContent = `Plan ${plan.nombre} · ${plan.gs} Gs`;
+      $("qr").src = plan.qr;
+      $("qr").alt = `Código QR de pago del plan ${plan.nombre}: ${plan.gs} Gs`;
+      $("monto").textContent = `${plan.gs} Gs`;
+      $("copiar-monto").dataset.copiar = plan.gs.replace(/\./g, "");
+      $("error").textContent = "";
+      ventana.showModal();
+      ventana.scrollTop = 0;
+    });
+  });
+
+  $("cerrar").addEventListener("click", () => ventana.close());
+  ventana.addEventListener("click", (e) => { if (e.target === ventana) ventana.close(); });
+
+  async function copiar(texto) {
+    try {
+      await navigator.clipboard.writeText(texto);
+      return true;
+    } catch {
+      const area = document.createElement("textarea");
+      area.value = texto;
+      ventana.appendChild(area);
+      area.select();
+      const bien = document.execCommand("copy");
+      area.remove();
+      return bien;
+    }
+  }
+
+  document.querySelectorAll(".copiar").forEach((boton) => {
+    const rotulo = boton.textContent;
+    let espera;
+    boton.addEventListener("click", async () => {
+      const bien = await copiar(boton.dataset.copiar);
+      boton.textContent = bien ? "¡Copiado!" : "No se pudo";
+      boton.classList.toggle("listo", bien);
+      clearTimeout(espera);
+      espera = setTimeout(() => { boton.textContent = rotulo; boton.classList.remove("listo"); }, 1600);
+    });
+  });
+
+  $("hwid").addEventListener("input", () => { $("error").textContent = ""; });
+  $("enviar").addEventListener("click", (e) => {
+    const limpio = $("hwid").value.toUpperCase().replace(/[^0-9A-F]/g, "");
+    if (limpio.length !== 16) {
+      e.preventDefault();
+      $("error").textContent = "Pegá tu Código Único completo: son 16 caracteres (XXXX-XXXX-XXXX-XXXX).";
+      $("hwid").focus();
+      return;
+    }
+    const codigo = limpio.match(/.{4}/g).join("-");
+    $("hwid").value = codigo;
+    e.currentTarget.href = whatsapp([
+      "Hola, hice el pago de VortexSuite Pro.",
+      `Plan: ${actual.nombre} (${actual.gs} Gs)`,
+      `Mi Código Único (HWID): ${codigo}`,
+      "Te adjunto el comprobante en este chat."
+    ].join("\n"));
+  });
+})();
+</script>
+</body>
+</html>
