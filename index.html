@@ -186,9 +186,12 @@ const CONFIG = {
   @media (max-width:900px) { .flujo-fila { grid-template-columns:1fr 1fr; } .flujo-fila > div:nth-child(3) { border-left:0; } .flujo-fila > div:nth-child(n+3) { border-top:1px solid var(--borde); } .flujo-fila > div:nth-child(2)::after { display:none; } }
   @media (max-width:560px) { .flujo-fila { grid-template-columns:1fr; } .flujo-fila > div + div { border-left:0; border-top:1px solid var(--borde); } .flujo-fila > div::after { display:none !important; } }
   /* Lanzamiento */
-  .guia-corta { margin-top:12px; padding:12px 14px; border:1px solid var(--borde); border-radius:12px; background:var(--panel2); font-size:14px; color:var(--suave); }
-  .guia-corta ol { margin:6px 0 0 20px; }
+  .guia-corta { margin-top:12px; padding:14px 16px; border:1px solid var(--borde); border-radius:12px; background:var(--panel2); font-size:14px; color:var(--suave); }
   .guia-corta b { color:var(--hueso); }
+  .guia-pasos { list-style:none; margin:10px 0 0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; }
+  .guia-pasos li { display:flex; align-items:center; gap:10px; padding:10px 12px; border:1px solid var(--borde); border-radius:10px; background:var(--panel); }
+  .guia-pasos .num { flex:none; width:26px; height:26px; border-radius:50%; background:var(--rojo); color:#fff; font-weight:700; font-size:13px; display:flex; align-items:center; justify-content:center; }
+  .guia-pasos span.txt { color:var(--hueso); font-size:13.5px; line-height:1.3; }
   .unico { max-width:520px; margin:0 auto; }
   .antes { color:var(--suave); text-decoration:line-through; font-size:16px; }
   .precio small { font-size:15px; font-weight:600; color:var(--suave); }
@@ -236,9 +239,12 @@ const CONFIG = {
     </a>
     <p class="nota">Ya trae Python y FFmpeg adentro. La descarga es libre: instalalo y comprobá que abre en tu PC antes de pagar. Para usarlo necesitás una licencia.<span id="peso"></span></p>
     <div class="guia-corta">
-      <b>¿Windows muestra el aviso azul de SmartScreen?</b>
-      <ol><li>Tocá <b>«Más información»</b>.</li><li>Tocá <b>«Ejecutar de todas formas»</b>.</li></ol>
-      Si en cambio dice «Control inteligente de aplicaciones», <a href="#instalacion">leé esto</a>.
+      <b>¿Cómo instalar en Windows?</b>
+      <ol class="guia-pasos">
+        <li><span class="num">1</span><span class="txt">Hacé clic en <b>«Más información»</b></span></li>
+        <li><span class="num">2</span><span class="txt">Clic en <b>«Ejecutar de todas formas»</b></span></li>
+      </ol>
+      <p class="nota" style="margin-top:8px;">Windows muestra este aviso con cualquier programa nuevo. Si en cambio dice «Control inteligente de aplicaciones», <a href="#instalacion">leé esto</a>.</p>
     </div>
     <div class="ia-dual" role="note">
       <b>Motor de IA Plug &amp; Play, sin claves de API</b>
