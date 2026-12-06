@@ -7,10 +7,8 @@
    CONFIGURACIÓN · editá solo este bloque
    ===================================================================== */
 const CONFIG = {
-  // Links de pago de Hotmart. Si dejás uno vacío, ese botón abre WhatsApp para pedirlo.
-  HOTMART_BASICO:   "https://pay.hotmart.com/G108785744P",
-  HOTMART_ESTANDAR: "https://pay.hotmart.com/G108785744P?off=wsjthqf9",
-  HOTMART_PRO:      "https://pay.hotmart.com/G108785744P?off=lxyiublb",
+  // Link de Hotmart de la suscripción mensual de USD 17. Vacío: el botón pide el link por WhatsApp.
+  HOTMART_MENSUAL: "",
 
   // WhatsApp que recibe comprobantes (código de país, sin + ni espacios).
   WHATSAPP: "595987469038",
@@ -19,13 +17,14 @@ const CONFIG = {
   FORO_REPO: "vargasuilian0-hub/vortexsuite-oficial",
   FUNDADOR:  "vargasuilian0-hub",   // solo sus respuestas y novedades llevan el sello
 
-  // Instalador publicado en GitHub Releases.
+  // Si pegás un enlace en DESCARGA_DRIVE, el botón usa ese; si no, el Release de GitHub.
+  DESCARGA_DRIVE: "",
   DESCARGA: "https://github.com/vargasuilian0-hub/vortexsuite-oficial/releases/latest/download/VortexSuite_Pro_Setup.exe",
 
   // Datos del instalador publicado. Si quedan vacíos, la página no los muestra.
-  TAMANO:   "235 MB",
-  SHA256:   "257449dc812d45376d08734f2eedec35762ff2a9c3817affc8a239b4a48ba5cb",
-  ANALISIS: "Analizado con Microsoft Defender el 04/12/2026: sin amenazas"
+  TAMANO:   "236 MB",
+  SHA256:   "1825c9bceb21b0771e20bae1bc91107d9e1dff2884500f2e78626c8b22de86d9",
+  ANALISIS: "Analizado con Microsoft Defender el 05/12/2026: sin amenazas"
 };
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -49,7 +48,8 @@ const CONFIG = {
   .barra .caja { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; padding-top:12px; padding-bottom:12px; }
   .marca { display:flex; align-items:center; gap:10px; font-weight:800; font-size:19px; text-decoration:none; }
   .marca img { width:30px; height:30px; }
-  nav a { color:var(--suave); text-decoration:none; font-size:14.5px; margin-right:16px; }
+  nav { display:flex; flex-wrap:wrap; gap:6px 16px; }
+  nav a { color:var(--suave); text-decoration:none; font-size:14.5px; }
   nav a:last-child { margin-right:0; }
   nav a:hover { color:var(--hueso); }
   section { margin-top:34px; }
@@ -185,6 +185,18 @@ const CONFIG = {
   dialog.visor .cerrar { position:sticky; top:8px; float:right; margin:8px; background:var(--rojo); color:#fff; border:0; border-radius:8px; padding:6px 12px; font-weight:800; cursor:pointer; }
   @media (max-width:900px) { .flujo-fila { grid-template-columns:1fr 1fr; } .flujo-fila > div:nth-child(3) { border-left:0; } .flujo-fila > div:nth-child(n+3) { border-top:1px solid var(--borde); } .flujo-fila > div:nth-child(2)::after { display:none; } }
   @media (max-width:560px) { .flujo-fila { grid-template-columns:1fr; } .flujo-fila > div + div { border-left:0; border-top:1px solid var(--borde); } .flujo-fila > div::after { display:none !important; } }
+  /* Lanzamiento */
+  .guia-corta { margin-top:12px; padding:12px 14px; border:1px solid var(--borde); border-radius:12px; background:var(--panel2); font-size:14px; color:var(--suave); }
+  .guia-corta ol { margin:6px 0 0 20px; }
+  .guia-corta b { color:var(--hueso); }
+  .unico { max-width:520px; margin:0 auto; }
+  .antes { color:var(--suave); text-decoration:line-through; font-size:16px; }
+  .precio small { font-size:15px; font-weight:600; color:var(--suave); }
+  .calc input[type=number] { text-transform:none; }
+  .calc label { margin-top:10px; }
+  .resultado { margin-top:16px; padding:16px; border:1px solid var(--rojo); border-radius:12px; background:rgba(185,28,28,.10); font-variant-numeric:tabular-nums; }
+  .resultado strong { display:block; font-size:28px; color:var(--hueso); }
+  .cambio { margin-top:16px; font-variant-numeric:tabular-nums; text-align:center; }
   /* Rinde desde el primer día */
   .valor { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; }
   .valor .tarjeta { border-top:3px solid var(--rojo); }
@@ -197,7 +209,7 @@ const CONFIG = {
 <header class="barra">
   <div class="caja">
     <a class="marca" href="#inicio"><img src="assets/icono.png" alt="">VortexSuite Pro</a>
-    <nav aria-label="Secciones"><a href="#video">Presentación</a><a href="#tecnica">Información</a><a href="#instalacion">Instalación</a><a href="#planes">Planes</a><a href="#foro">Foro</a></nav>
+    <nav aria-label="Secciones"><a href="#video">Presentación</a><a href="#tecnica">Información</a><a href="#instalacion">Instalación</a><a href="#planes">Precio</a><a href="#ahorro">Ahorro</a><a href="links/">Enlaces</a><a href="#foro">Foro</a></nav>
   </div>
 </header>
 
@@ -208,11 +220,11 @@ const CONFIG = {
       <img src="assets/icono.png" alt="Ícono rojo de VortexSuite Pro" width="104" height="104">
       <div>
         <h1 id="titulo">VortexSuite Pro para Windows</h1>
-        <p class="sub">v1.2.1 · VortexSuite Labs (Paraguay)</p>
+        <p class="sub">v1.3.0 · VortexSuite Labs (Paraguay)</p>
         <div id="verificado" hidden>
           <span class="sello">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.4 8-8 9-4.600-1-8-4-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg>
-            Verificado · Libre de malware
+            Analizado · Sin amenazas detectadas
           </span>
           <span class="detalle-sello" id="detalle-analisis"></span>
         </div>
@@ -220,16 +232,29 @@ const CONFIG = {
     </div>
     <a class="boton grande" id="descargar" href="https://github.com/vargasuilian0-hub/vortexsuite-oficial/releases/latest/download/VortexSuite_Pro_Setup.exe">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg>
-      Descargar Última Versión (VortexSuite_Pro_Setup.exe)
+      Descargar VortexSuite Pro 1.3.0 para probar en tu PC
     </a>
-    <p class="nota">Ya trae todo adentro: no hace falta instalar Python ni FFmpeg. La descarga es libre; para usarlo necesitás una licencia.<span id="peso"></span></p>
-    <div class="ia-dual" role="note">
-      <b>Nuevo: Cerebro IA Dual integrado, gratis</b>
-      <p>Elegí Modo Vendedor (ganchos, guiones de venta y respuestas de cierre), Modo Analista (tendencias, estructura de videos y planes) o dejalo en Auto. <b>IA Dual Gratuita Integrada y Lista de Fábrica: instalás y empezás a crear sin configurar claves ni cuentas externas.</b> Si no hay conexión, Vortex sigue con sus plantillas locales.</p>
+    <p class="nota">Ya trae Python y FFmpeg adentro. La descarga es libre: instalalo y comprobá que abre en tu PC antes de pagar. Para usarlo necesitás una licencia.<span id="peso"></span></p>
+    <div class="guia-corta">
+      <b>¿Windows muestra el aviso azul de SmartScreen?</b>
+      <ol><li>Tocá <b>«Más información»</b>.</li><li>Tocá <b>«Ejecutar de todas formas»</b>.</li></ol>
+      Si en cambio dice «Control inteligente de aplicaciones», <a href="#instalacion">leé esto</a>.
     </div>
     <div class="ia-dual" role="note">
-      <b>Nuevo en la 1.2.1</b>
-      <p>Librería de Músicas por ritmo y Radar de Tendencias TikTok, con el interruptor «Exportar solo Voz» para sumar el audio viral dentro de TikTok, Reels o CapCut. Modo Influencer &amp; CapCut: Clonador por Video de Referencia, Cortador de Silencios y Base Limpia 1080×1920 para CapCut. IA Dual Gratuita Integrada y Lista de Fábrica: instalás y empezás a crear sin configurar claves ni cuentas externas.</p>
+      <b>Motor de IA Plug &amp; Play, sin claves de API</b>
+      <p>Viene con FreeLLMAPI en modo sin clave y Pollinations. Instalás y pedís en español. Son servicios gratuitos de terceros con límites: si no responden, Vortex sigue con sus plantillas locales.</p>
+    </div>
+    <div class="ia-dual" role="note">
+      <b>Radar Viral sin gastar créditos</b>
+      <p>Mira títulos y vistas públicas de YouTube y de los perfiles de TikTok que le indiques, propone temas y títulos y arma el video.</p>
+    </div>
+    <div class="ia-dual" role="note">
+      <b>Estudio de Voz en tu PC y subtítulos palabra por palabra</b>
+      <p>Locuciones y subtítulos locales. La primera vez descargás sus componentes desde el programa (cerca de 840 MB).</p>
+    </div>
+    <div class="ia-dual" role="note">
+      <b>Influencer FX Studio: 5 estilos de 1 clic</b>
+      <p>Paris Glow, Teal &amp; Orange, Moody Dark, Clean Aesthetic y Vintage VHS, con el tipo de acabado que ves en Instagram y CapCut. Vortex no está afiliado a esas marcas.</p>
     </div>
   </section>
 
@@ -290,11 +315,11 @@ const CONFIG = {
     <h2 id="t-rinde">¿Por qué VortexSuite Pro rinde desde el primer día?</h2>
     <div class="valor">
       <div class="tarjeta"><span class="grande">Horas libres</span><p>Un lote de 20 videos con guion, voz, música y subtítulos se arma en alrededor de media hora, mientras hacés otra cosa.</p></div>
-      <div class="tarjeta"><span class="grande">Desde 150.000 Gs</span><p>$15 USD por 30 días, sin cobros automáticos. La IA, las voces, la música y los subtítulos ya vienen incluidos.</p></div>
+      <div class="tarjeta"><span class="grande">95.000 Gs al mes</span><p>USD 17 al mes desde el exterior. La IA, las voces, la música y los subtítulos vienen incluidos.</p></div>
       <div class="tarjeta"><span class="grande">Tu aliado</span><p>Para creadores, influencers, comercios, tiendas online, dropshipping y afiliados de infoproductos: cada rubro tiene su pack listo en un clic.</p></div>
       <div class="tarjeta"><span class="grande">Listo para CapCut</span><p>Cada video sale en MP4 vertical 1080×1920: lo publicás tal cual o lo abrís en CapCut para darle tu toque final. Con «Exportar solo Voz» le sumás el sonido en tendencia dentro de la red.</p></div>
     </div>
-    <p class="nota">Cada licencia dura 30 días y no se renueva sola: sin cobros automáticos. Si querés seguir, renovás cuando vos decidas.</p>
+    <p class="nota">En Paraguay cada licencia dura 30 días y renovás cuando vos decidas.</p>
     <p class="nota">VortexSuite Pro te ayuda a producir más contenido en menos tiempo. Las ventas dependen de tu producto, tu contenido y tu mercado.</p>
   </section>
 
@@ -305,8 +330,8 @@ const CONFIG = {
       <tr><th scope="row">Sistema operativo</th><td>Windows 10 / 11 - 64 bits</td></tr>
       <tr><th scope="row">Idioma</th><td>Español</td></tr>
       <tr><th scope="row">Licencia</th><td>Activación por Código Único</td></tr>
-      <tr><th scope="row">Versión</th><td>1.2.1</td></tr>
-      <tr><th scope="row">Fecha</th><td>04 dic. 2026</td></tr>
+      <tr><th scope="row">Versión</th><td>1.3.0</td></tr>
+      <tr><th scope="row">Fecha</th><td>05 dic. 2026</td></tr>
       <tr id="fila-tamano" hidden><th scope="row">Tamaño de la descarga</th><td id="tamano"></td></tr>
       <tr id="fila-huella" hidden><th scope="row">Huella SHA-256</th><td class="huella" id="huella"></td></tr>
       <tr><th scope="row">Necesita</th><td>Internet (activación, voz e IA) y alrededor de 1 GB libre en el disco</td></tr>
@@ -359,41 +384,41 @@ const CONFIG = {
   </section>
 
   <section id="planes" aria-labelledby="t-planes">
-    <h2 id="t-planes">Planes y Métodos de Pago</h2>
+    <h2 id="t-planes">Plan Único Mensual de Lanzamiento</h2>
     <ol class="camino">
       <li><b>1. Descargá e instalá</b>Probá primero que abra en tu PC.</li>
       <li><b>2. Copiá tu Código Único</b>Aparece en la pantalla de activación.</li>
-      <li><b>3. Pagá tu plan</b>Mandá el comprobante y el código.</li>
-      <li><b>4. Activá</b>Te enviamos la clave por WhatsApp.</li>
+      <li><b>3. Pagá</b>Mandá el comprobante y el código.</li>
+      <li><b>4. Activá</b>Te enviamos la clave.</li>
     </ol>
-    <div class="planes">
-      <article class="tarjeta plan" data-plan="basico">
-        <h3>Básico</h3>
-        <div class="precio">150.000 Gs</div>
-        <p class="usd">$15 USD · licencia por 30 días · 1 PC</p>
-        <ul><li class="ia">Cerebro IA Dual gratis</li><li>Modo Influencer: pack listo y MP4 para CapCut</li><li>Asistente Setter IA (máx. 30 mensajes/día)</li><li>Fábrica en Lote: hasta 5 videos por lote y por día</li><li>Analizador viral, clonador y programador</li></ul>
-        <button type="button" class="boton pagar-py">Pagar en Paraguay (Eko QR / Alias / Transferencia)</button>
-        <a class="boton oscuro pagar-hotmart" href="#planes" target="_blank" rel="noopener">Pagar con Tarjeta / Exterior (Hotmart)</a>
-      </article>
-      <article class="tarjeta plan destacado" data-plan="estandar">
-        <span class="cinta">Más Vendido</span>
-        <h3>Estándar</h3>
-        <div class="precio">250.000 Gs</div>
-        <p class="usd">$29 USD · licencia por 30 días · 1 PC</p>
-        <ul><li class="ia">Cerebro IA Dual gratis</li><li>Modo Influencer: pack listo y MP4 para CapCut</li><li>Asistente Setter IA (máx. 30 mensajes/día)</li><li>Fábrica en Lote: sin límite diario (hasta 50 por lote)</li><li>Cola de publicación, 1 cuenta por red</li></ul>
-        <button type="button" class="boton pagar-py">Pagar en Paraguay (Eko QR / Alias / Transferencia)</button>
-        <a class="boton oscuro pagar-hotmart" href="#planes" target="_blank" rel="noopener">Pagar con Tarjeta / Exterior (Hotmart)</a>
-      </article>
-      <article class="tarjeta plan" data-plan="pro">
-        <h3>Pro</h3>
-        <div class="precio">400.000 Gs</div>
-        <p class="usd">$49 USD · licencia por 30 días · 1 PC</p>
-        <ul><li class="ia">Cerebro IA Dual gratis</li><li>Modo Influencer: pack listo y MP4 para CapCut</li><li>Asistente Setter IA (máx. 30 mensajes/día)</li><li>Fábrica en Lote: sin límite diario (hasta 50 por lote)</li><li>Hasta 10 cuentas por red y asistente de anuncios</li></ul>
-        <button type="button" class="boton pagar-py">Pagar en Paraguay (Eko QR / Alias / Transferencia)</button>
-        <a class="boton oscuro pagar-hotmart" href="#planes" target="_blank" rel="noopener">Pagar con Tarjeta / Exterior (Hotmart)</a>
-      </article>
+    <article class="tarjeta plan destacado unico">
+      <span class="cinta">Lanzamiento</span>
+      <h3>En Paraguay</h3>
+      <p class="antes">150.000 Gs</p>
+      <div class="precio">95.000 Gs <small>/ mes, precio fijo</small></div>
+      <p class="usd">Desde el exterior: <strong>USD 17 / mes</strong> con tarjeta por Hotmart · 1 PC</p>
+      <ul><li class="ia">Motor de IA sin claves de API</li><li>Radar Viral</li><li>Estudio de Voz y subtítulos palabra por palabra</li><li>Influencer FX Studio: 5 estilos de 1 clic</li><li>Asistente Setter IA (máx. 30 mensajes/día)</li><li>Fábrica de Videos y Analizador Viral</li></ul>
+      <a class="boton verde" id="pagar-wa" href="https://wa.me/595987469038" target="_blank" rel="noopener">Pagar en Paraguay por WhatsApp</a>
+      <button type="button" class="boton oscuro" id="ver-datos">Ver datos de transferencia</button>
+      <a class="boton" id="pagar-hotmart" href="https://wa.me/595987469038" target="_blank" rel="noopener">Internacional: USD 17/mes (Hotmart)</a>
+    </article>
+    <p class="nota cambio" id="cambio" hidden></p>
+    <p class="nota">El precio en guaraníes es fijo y no cambia con la cotización. En Paraguay no hay cobros automáticos. En Hotmart valen el precio y las condiciones que muestra su página antes de pagar.</p>
+  </section>
+
+  <section id="ahorro" aria-labelledby="t-ahorro">
+    <h2 id="t-ahorro">Pagás US$ 0 en APIs extra</h2>
+    <div class="tarjeta calc">
+      <p>Poné lo que pagás hoy por mes, en dólares. Las cifras cargadas son un ejemplo.</p>
+      <div class="dos">
+        <div><label for="c-texto">IA para textos y guiones</label><input id="c-texto" class="gasto" type="number" min="0" inputmode="decimal" value="20"></div>
+        <div><label for="c-voz">Voces</label><input id="c-voz" class="gasto" type="number" min="0" inputmode="decimal" value="22"></div>
+        <div><label for="c-subs">Subtítulos y edición</label><input id="c-subs" class="gasto" type="number" min="0" inputmode="decimal" value="10"></div>
+        <div><label for="c-img">Imágenes con IA</label><input id="c-img" class="gasto" type="number" min="0" inputmode="decimal" value="10"></div>
+      </div>
+      <div class="resultado" aria-live="polite"><strong id="ahorro-anual"></strong><span id="ahorro-detalle"></span></div>
+      <p class="ayuda">Cuenta simple: lo que pagás hoy menos USD 17, por 12 meses. Vortex no reemplaza todas las funciones de cualquier herramienta paga, y las IA gratuitas incluidas tienen límites de uso.</p>
     </div>
-    <p class="nota">Sin cobros automáticos. En Hotmart el precio final es el que muestra su página.</p>
   </section>
 
   <section id="novedades" aria-labelledby="t-novedades" hidden>
@@ -426,26 +451,24 @@ const CONFIG = {
   <footer>
     <p><strong>Vende:</strong> Uilian Vargas · RUC 6516425-3 · Coronel Oviedo, Paraguay · <a href="mailto:vargasuilian0@gmail.com">vargasuilian0@gmail.com</a> · WhatsApp <a href="https://wa.me/595973652403" target="_blank" rel="noopener">0973 652 403</a> / <a href="https://wa.me/595987469038" target="_blank" rel="noopener">0987 469 038</a></p>
     <p><a href="assets/condiciones.pdf">Condiciones de venta, garantía y arrepentimiento (PDF)</a></p>
-    <p><strong>Privacidad:</strong> esta página no usa cookies propias ni guarda lo que escribís; el código que pegás solo se usa en tu dispositivo para armar el mensaje de WhatsApp. Si nos escribís, usamos tus datos para responderte, venderte y darte soporte, y no los vendemos. GitHub, que aloja la página y el foro, puede registrar datos técnicos de tu visita; lo que publiques en el foro queda público con tu usuario de GitHub.</p>
+    <p><strong>Privacidad:</strong> esta página no usa cookies propias ni guarda lo que escribís; para mostrar la cotización de referencia tu navegador consulta a Cambios Chaco; el código que pegás solo se usa en tu dispositivo para armar el mensaje de WhatsApp. Si nos escribís, usamos tus datos para responderte, venderte y darte soporte, y no los vendemos. GitHub, que aloja la página y el foro, puede registrar datos técnicos de tu visita; lo que publiques en el foro queda público con tu usuario de GitHub.</p>
   </footer>
 </main>
 
 <dialog id="pago" aria-labelledby="pago-titulo">
   <div class="dentro">
     <div class="titulo-pago">
-      <h2 id="pago-titulo">Pago en Paraguay</h2>
+      <h2 id="pago-titulo">Pago en Paraguay · 95.000 Gs</h2>
       <button type="button" class="cerrar" id="cerrar" aria-label="Cerrar">×</button>
     </div>
-    <img class="qr" id="qr" src="assets/qr_eko_basico.png" alt="Código QR de pago">
-    <p class="ayuda" style="text-align:center">Escanealo desde la app de tu banco y confirmá que el monto y el titular coincidan. Si el QR no funciona, pagá con los datos de abajo.</p>
 
-    <h3>Datos para Transferencia o Alias (si no escaneás QR)</h3>
+    <h3>Datos para transferencia o alias</h3>
     <div class="dato"><div><span>Entidad</span><strong>Banco Familiar / Eko</strong></div><button type="button" class="copiar" data-copiar="Banco Familiar / Eko">Copiar</button></div>
     <div class="dato"><div><span>Titular</span><strong>Uilian Giovani Vargas</strong></div><button type="button" class="copiar" data-copiar="Uilian Giovani Vargas">Copiar</button></div>
     <div class="dato"><div><span>Alias / N° de Cédula</span><strong>6516425</strong></div><button type="button" class="copiar" data-copiar="6516425">Copiar Alias</button></div>
     <div class="dato"><div><span>Cuenta desde Banco Familiar</span><strong>81-62197</strong></div><button type="button" class="copiar" data-copiar="81-62197">Copiar</button></div>
     <div class="dato"><div><span>Cuenta desde otros bancos (SIPAP)</span><strong>8162197</strong></div><button type="button" class="copiar" data-copiar="8162197">Copiar</button></div>
-    <div class="dato"><div><span>Monto exacto</span><strong id="monto">150.000 Gs</strong></div><button type="button" class="copiar" id="copiar-monto" data-copiar="150000">Copiar</button></div>
+    <div class="dato"><div><span>Monto exacto</span><strong>95.000 Gs</strong></div><button type="button" class="copiar" data-copiar="95000">Copiar</button></div>
 
     <label for="hwid">Tu Código Único (HWID)</label>
     <input id="hwid" autocomplete="off" spellcheck="false" maxlength="40" placeholder="XXXX-XXXX-XXXX-XXXX">
@@ -459,38 +482,47 @@ const CONFIG = {
 <script>
 (function () {
   "use strict";
-  const PLANES = {
-    basico:   { nombre: "Básico",   gs: "150.000", usd: 15, qr: "assets/qr_eko_basico.png",   hotmart: CONFIG.HOTMART_BASICO },
-    estandar: { nombre: "Estándar", gs: "250.000", usd: 29, qr: "assets/qr_eko_estandar.png", hotmart: CONFIG.HOTMART_ESTANDAR },
-    pro:      { nombre: "Pro",      gs: "400.000", usd: 49, qr: "assets/qr_eko_pro.png",      hotmart: CONFIG.HOTMART_PRO }
-  };
   const $ = (id) => document.getElementById(id);
   const whatsapp = (texto) => `https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(texto)}`;
 
-  $("descargar").href = CONFIG.DESCARGA;
+  $("descargar").href = CONFIG.DESCARGA_DRIVE || CONFIG.DESCARGA;
   if (CONFIG.ANALISIS) { $("verificado").hidden = false; $("detalle-analisis").textContent = CONFIG.ANALISIS; }
   if (CONFIG.TAMANO) { $("fila-tamano").hidden = false; $("tamano").textContent = CONFIG.TAMANO; $("peso").textContent = ` Pesa ${CONFIG.TAMANO}.`; }
   if (CONFIG.SHA256) { $("fila-huella").hidden = false; $("huella").textContent = CONFIG.SHA256; }
 
-  let actual = PLANES.basico;
   const ventana = $("pago");
+  $("pagar-wa").href = whatsapp("Hola, quiero el Plan Mensual de Lanzamiento de VortexSuite Pro (95.000 Gs).");
+  $("pagar-hotmart").href = /^https:\/\//.test(CONFIG.HOTMART_MENSUAL) ? CONFIG.HOTMART_MENSUAL
+    : whatsapp("Hello / Hola, quiero el plan mensual de VortexSuite Pro (USD 17) con tarjeta. ¿Me pasás el link de Hotmart?");
+  $("ver-datos").addEventListener("click", () => { $("error").textContent = ""; ventana.showModal(); ventana.scrollTop = 0; });
 
-  document.querySelectorAll(".plan").forEach((tarjeta) => {
-    const plan = PLANES[tarjeta.dataset.plan];
-    tarjeta.querySelector(".pagar-hotmart").href = /^https:\/\//.test(plan.hotmart) ? plan.hotmart
-      : whatsapp(`Hola, quiero pagar el plan ${plan.nombre} de VortexSuite Pro ($${plan.usd} USD) con tarjeta. ¿Me pasás el link de Hotmart?`);
-    tarjeta.querySelector(".pagar-py").addEventListener("click", () => {
-      actual = plan;
-      $("pago-titulo").textContent = `Plan ${plan.nombre} · ${plan.gs} Gs`;
-      $("qr").src = plan.qr;
-      $("qr").alt = `Código QR de pago del plan ${plan.nombre}: ${plan.gs} Gs`;
-      $("monto").textContent = `${plan.gs} Gs`;
-      $("copiar-monto").dataset.copiar = plan.gs.replace(/\./g, "");
-      $("error").textContent = "";
-      ventana.showModal();
-      ventana.scrollTop = 0;
-    });
-  });
+  const gastos = [...document.querySelectorAll(".gasto")];
+  const usd = (n) => `US$ ${Math.round(n).toLocaleString("es-PY")}`;
+  function calcular() {
+    const mes = gastos.reduce((s, c) => s + Math.max(0, Number(c.value) || 0), 0);
+    const ahorro = (mes - 17) * 12;
+    $("ahorro-anual").textContent = ahorro > 0 ? `${usd(ahorro)} menos por año` : "Hoy gastás menos que el plan";
+    $("ahorro-detalle").textContent = `Hoy: ${usd(mes)} por mes. Vortex: US$ 17 por mes y US$ 0 en APIs extra.`;
+  }
+  gastos.forEach((c) => c.addEventListener("input", calcular));
+  calcular();
+
+  /* Cotización de referencia de Cambios Chaco (Casa Central). Si no responde, no se muestra nada. */
+  fetch("https://www.cambioschaco.com.py/api/branch_office/1/exchange")
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then((d) => {
+      const dolar = d.items.find((i) => i.isoCode === "USD");
+      const venta = Number(dolar && dolar.salePrice);
+      if (!(venta > 0)) return;
+      const cuando = new Date(d.updateTs).toLocaleString("es-PY", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", timeZone: "America/Asuncion" });
+      const caja = $("cambio");
+      caja.textContent = `Referencia: US$ 1 = ${venta.toLocaleString("es-PY")} Gs (venta, ${cuando}). US$ 17 son unos ${(venta * 17).toLocaleString("es-PY")} Gs; en Paraguay pagás 95.000 Gs. Fuente: `;
+      const a = document.createElement("a");
+      a.href = "https://www.cambioschaco.com.py/"; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Cambios Chaco";
+      caja.appendChild(a);
+      caja.hidden = false;
+    })
+    .catch(() => {});
 
   $("cerrar").addEventListener("click", () => ventana.close());
   ventana.addEventListener("click", (e) => { if (e.target === ventana) ventana.close(); });
@@ -535,7 +567,7 @@ const CONFIG = {
     $("hwid").value = codigo;
     e.currentTarget.href = whatsapp([
       "Hola, hice el pago de VortexSuite Pro.",
-      `Plan: ${actual.nombre} (${actual.gs} Gs)`,
+      "Plan: Mensual de Lanzamiento (95.000 Gs)",
       `Mi Código Único (HWID): ${codigo}`,
       "Te adjunto el comprobante en este chat."
     ].join("\n"));
