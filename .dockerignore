@@ -1,0 +1,12 @@
+node_modules/
+memoria_bot.db
+auth_info/
+baileys_auth/
+data/
+.env
+*.log
+.git/
+.github/
+Dockerfile
+docker-compose.yml
+README.md
