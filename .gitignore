@@ -4,6 +4,7 @@ auth_info/
 baileys_auth/
 data/
 .env
+token.txt
 *.log
 .DS_Store
 Thumbs.db
