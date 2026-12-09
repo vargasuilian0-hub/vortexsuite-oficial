@@ -10,3 +10,6 @@ data/
 Dockerfile
 docker-compose.yml
 README.md
+token.txt
+*.txt
+!robots.txt

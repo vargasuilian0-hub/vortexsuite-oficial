@@ -1,0 +1,30 @@
+{
+  "esquema": 1,
+  "producto": "VortexSuite Pro",
+  "version": "1.3.0",
+  "version_minima": "1.3.0",
+  "fecha": "2026-12-05",
+  "actualizado": "2026-12-09",
+  "descarga": {
+    "url": "https://github.com/vargasuilian0-hub/vortexsuite-oficial/releases/download/v1.3.0/VortexSuite_Pro_Setup.exe",
+    "url_respaldo": "https://github.com/vargasuilian0-hub/vortexsuite-oficial/releases/latest/download/VortexSuite_Pro_Setup.exe",
+    "archivo": "VortexSuite_Pro_Setup.exe",
+    "tamano": "236.3 MB",
+    "sha256": "78d8f9976fad77638d4fc18612ce01e2ae75c900065d9275835f9a297036cd93"
+  },
+  "precios": {
+    "paraguay": { "monto": 95000, "moneda": "PYG", "periodo": "mes", "fijo": true, "texto": "95.000 Gs/mes" },
+    "exterior": { "monto": 17, "moneda": "USD", "periodo": "mes", "canal": "hotmart", "url": "", "texto": "USD 17/mes" }
+  },
+  "whatsapp": {
+    "principal": "595994403545",
+    "principal_texto": "0994 403 545",
+    "respaldo": "595987469038",
+    "respaldo_texto": "0987 469 038",
+    "url_soporte": "https://wa.me/595994403545"
+  },
+  "web": "https://vortexsuite.site/",
+  "condiciones": "https://vortexsuite.site/assets/condiciones.pdf",
+  "vendedor": { "nombre": "Uilian Vargas", "ruc": "6516425-3", "ciudad": "Coronel Oviedo", "pais": "PY" },
+  "aviso": ""
+}

@@ -1,21 +1,25 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-PY">
 <head>
 <meta charset="utf-8">
 <script>
 /* =====================================================================
    CONFIGURACIÓN · editá solo este bloque
+   (Los mismos datos están en /manifest.json para el programa: si cambiás
+   versión, enlace, huella o precio, cambialos en los dos lugares.)
    ===================================================================== */
 const CONFIG = {
   // Link de Hotmart de la suscripción mensual de USD 17. Vacío: el botón pide el link por WhatsApp.
   HOTMART_MENSUAL: "",
 
-  // WhatsApp que recibe comprobantes (código de país, sin + ni espacios).
-  WHATSAPP: "595987469038",
+  // WhatsApp principal: Bot Setter, atiende consultas, pagos y soporte las 24 horas.
+  WHATSAPP: "595994403545",
+  // Respaldo directo (una persona). Solo se muestra como segunda opción.
+  WHATSAPP_RESPALDO: "595987469038",
 
-  // Foro y novedades: salen de los Issues de este repositorio de GitHub.
+  // Novedades y consultas respondidas: se leen (sin cuenta) de los Issues de este repositorio.
   FORO_REPO: "vargasuilian0-hub/vortexsuite-oficial",
-  FUNDADOR:  "vargasuilian0-hub",   // solo sus respuestas y novedades llevan el sello
+  FUNDADOR:  "vargasuilian0-hub",
 
   // Si pegás un enlace en DESCARGA_DRIVE, el botón usa ese; si no, el Release de GitHub.
   DESCARGA_DRIVE: "https://github.com/vargasuilian0-hub/vortexsuite-oficial/releases/download/v1.3.0/VortexSuite_Pro_Setup.exe",
@@ -28,446 +32,703 @@ const CONFIG = {
 };
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VortexSuite Pro para Windows · Descarga oficial</title>
-<meta name="description" content="VortexSuite Pro para Windows 10 y 11: arma videos verticales con tus clips, con guion, voz y subtítulos. Descarga oficial de VortexSuite Labs (Paraguay).">
+<title>VortexSuite Pro 1.3.0 · Videos verticales con IA para Windows | Paraguay</title>
+<meta name="description" content="Programa para Windows que arma videos verticales de venta con guion, voz y subtítulos. Sin claves de API ni pago por video. 95.000 Gs/mes fijo en Paraguay o USD 17/mes por Hotmart.">
+<meta name="theme-color" content="#0d0f12">
 <link rel="icon" type="image/png" href="assets/icono.png">
+<link rel="apple-touch-icon" href="assets/icono.png">
 <link rel="canonical" href="https://vortexsuite.site/">
-<meta property="og:title" content="VortexSuite Pro para Windows">
-<meta property="og:description" content="Videos verticales con guion, voz y subtítulos desde tu PC.">
-<meta property="og:image" content="https://vortexsuite.site/assets/demo_portada.jpg">
+<meta name="robots" content="index, follow, max-image-preview:large">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VortexSuite Pro">
+<meta property="og:locale" content="es_PY">
 <meta property="og:url" content="https://vortexsuite.site/">
+<meta property="og:title" content="VortexSuite Pro · Tus videos de venta, hechos en tu PC">
+<meta property="og:description" content="Guion, voz y subtítulos en videos 9:16. Sin claves de API ni pago por video. 95.000 Gs/mes fijo en Paraguay.">
+<meta property="og:image" content="https://vortexsuite.site/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pantalla de VortexSuite Pro armando un video vertical">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VortexSuite Pro · Tus videos de venta, hechos en tu PC">
+<meta name="twitter:description" content="Guion, voz y subtítulos en videos 9:16. Sin claves de API ni pago por video.">
+<meta name="twitter:image" content="https://vortexsuite.site/assets/og.jpg">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://vortexsuite.site/#org",
+      "name": "VortexSuite Labs",
+      "url": "https://vortexsuite.site/",
+      "logo": "https://vortexsuite.site/assets/icono.png",
+      "founder": { "@type": "Person", "name": "Uilian Vargas" },
+      "taxID": "6516425-3",
+      "address": { "@type": "PostalAddress", "addressLocality": "Coronel Oviedo", "addressCountry": "PY" },
+      "contactPoint": [
+        { "@type": "ContactPoint", "contactType": "customer support", "telephone": "+595994403545", "availableLanguage": "es", "areaServed": "PY", "hoursAvailable": { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "00:00", "closes": "23:59" } }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://vortexsuite.site/#app",
+      "name": "VortexSuite Pro",
+      "softwareVersion": "1.3.0",
+      "operatingSystem": "Windows 10, Windows 11 (64 bits)",
+      "applicationCategory": "MultimediaApplication",
+      "inLanguage": "es",
+      "description": "Programa de escritorio que arma videos verticales de venta con tus clips: guion, voz y subtítulos palabra por palabra, sin claves de API.",
+      "url": "https://vortexsuite.site/",
+      "downloadUrl": "https://github.com/vargasuilian0-hub/vortexsuite-oficial/releases/download/v1.3.0/VortexSuite_Pro_Setup.exe",
+      "fileSize": "236.3 MB",
+      "datePublished": "2026-12-05",
+      "image": "https://vortexsuite.site/assets/og.jpg",
+      "screenshot": "https://vortexsuite.site/assets/capturas/cap_fabrica.png",
+      "publisher": { "@id": "https://vortexsuite.site/#org" },
+      "offers": [
+        { "@type": "Offer", "name": "Plan mensual Paraguay", "price": "95000", "priceCurrency": "PYG", "eligibleRegion": { "@type": "Country", "name": "PY" }, "url": "https://vortexsuite.site/#precio", "availability": "https://schema.org/InStock" },
+        { "@type": "Offer", "name": "Plan mensual internacional (Hotmart)", "price": "17", "priceCurrency": "USD", "url": "https://vortexsuite.site/#precio", "availability": "https://schema.org/InStock" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://vortexsuite.site/#faq",
+      "mainEntity": [
+        { "@type": "Question", "name": "¿Cómo pago desde Paraguay?", "acceptedAnswer": { "@type": "Answer", "text": "Por transferencia SIPAP, alias (número de cédula) o QR a Banco Familiar / Eko: 95.000 Gs. Después mandás el comprobante y tu Código Único por WhatsApp al 0994 403 545 y te enviamos la clave." } },
+        { "@type": "Question", "name": "¿El precio cambia si sube el dólar?", "acceptedAnswer": { "@type": "Answer", "text": "No. En Paraguay pagás 95.000 Gs fijos por mes. No hay cobros automáticos: cada licencia dura 30 días y renovás cuando vos decidas." } },
+        { "@type": "Question", "name": "¿A qué WhatsApp escribo y a qué hora?", "acceptedAnswer": { "@type": "Answer", "text": "Al 0994 403 545, a cualquier hora. Te responde el asistente de VortexSuite, que recuerda tu conversación y te pasa con una persona cuando hace falta. Si no te llega respuesta, el respaldo directo es el 0987 469 038. No necesitás cuenta de GitHub ni de ningún otro sitio." } },
+        { "@type": "Question", "name": "¿Puedo pagar con tarjeta o desde otro país?", "acceptedAnswer": { "@type": "Answer", "text": "Sí: USD 17 por mes con tarjeta a través de Hotmart. En Hotmart valen el precio y las condiciones que muestra su página antes de pagar." } },
+        { "@type": "Question", "name": "¿Me puedo arrepentir de la compra?", "acceptedAnswer": { "@type": "Answer", "text": "Sí, dentro de los 7 días corridos o 5 días hábiles desde que recibís la clave, según la ley. El detalle está en las condiciones de venta (PDF)." } },
+        { "@type": "Question", "name": "¿Qué necesito para usarlo?", "acceptedAnswer": { "@type": "Answer", "text": "Una PC con Windows 10 u 11 de 64 bits, alrededor de 1 GB libre e internet para activar y para la IA de textos. Python y FFmpeg ya vienen adentro." } },
+        { "@type": "Question", "name": "¿Puedo usar la licencia en dos computadoras?", "acceptedAnswer": { "@type": "Answer", "text": "No, cada licencia es para una PC. Si cambiás de equipo o reinstalás Windows, escribinos por WhatsApp." } },
+        { "@type": "Question", "name": "¿Garantiza ventas o que el video se haga viral?", "acceptedAnswer": { "@type": "Answer", "text": "No. Te ayuda a producir más videos con tus propios clips. Lo que vendas depende de tu producto, tu contenido y tu mercado." } }
+      ]
+    }
+  ]
+}
+</script>
+
 <style>
-  :root { --fondo:#0d0f12; --panel:#15181d; --panel2:#1b1f26; --borde:#272c35; --texto:#ece8e1; --suave:#a8adb7;
-          --rojo:#b91c1c; --rojo2:#dc2626; --hueso:#f7f4ee; --verde:#15803d; --verde2:#16a34a; }
+  :root {
+    --bg:#0d0f12; --sf:#16191f; --sf2:#1b1f26; --bd:#262a34; --bd2:#343946;
+    --tx:#ede8e0; --mu:#a3a8b3; --r1:#b91c1c; --r2:#dc2626; --wa:#34d399;
+    --grad:linear-gradient(135deg,var(--r1),var(--r2));
+    --radio:14px;
+  }
   * { box-sizing:border-box; margin:0; padding:0; }
-  html { scroll-behavior:smooth; }
-  body { background:var(--fondo); color:var(--texto); font:16px/1.55 "Segoe UI",system-ui,-apple-system,sans-serif; color-scheme:dark; }
-  a { color:var(--hueso); }
-  .caja { max-width:960px; margin:0 auto; padding:0 18px; }
-  .barra { border-bottom:3px solid var(--rojo); background:var(--panel); }
-  .barra .caja { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; padding-top:12px; padding-bottom:12px; }
-  .marca { display:flex; align-items:center; gap:10px; font-weight:800; font-size:19px; text-decoration:none; }
-  .marca img { width:30px; height:30px; }
-  nav { display:flex; flex-wrap:wrap; gap:6px 16px; }
-  nav a { color:var(--suave); text-decoration:none; font-size:14.5px; }
-  nav a:last-child { margin-right:0; }
-  nav a:hover { color:var(--hueso); }
-  section { margin-top:34px; }
-  h2 { font-size:22px; color:var(--hueso); border-left:4px solid var(--rojo); padding-left:12px; margin-bottom:16px; }
-  .tarjeta { background:var(--panel); border:1px solid var(--borde); border-radius:16px; padding:22px; }
-
-  /* Ficha principal */
-  .ficha { margin-top:26px; border-top:4px solid var(--rojo); }
-  .ficha-alta { display:flex; gap:22px; align-items:center; }
-  .ficha-alta > img { width:104px; height:104px; flex:none; }
-  h1 { font-size:clamp(24px,4.6vw,36px); line-height:1.15; color:var(--hueso); }
-  .sub { color:var(--suave); margin-top:4px; }
-  .sello { display:inline-flex; align-items:center; gap:7px; margin-top:10px; background:rgba(22,163,74,.14); border:1px solid var(--verde2);
-           color:#86efac; font-weight:700; font-size:13.5px; border-radius:999px; padding:4px 12px; }
-  .sello svg { width:15px; height:15px; flex:none; }
-  .detalle-sello { display:block; color:var(--suave); font-size:12.5px; margin-top:5px; }
-  .boton { display:inline-flex; justify-content:center; align-items:center; gap:10px; border:0; cursor:pointer; text-decoration:none; text-align:center;
-           font:700 15px/1.3 inherit; font-family:inherit; border-radius:11px; padding:13px 18px; background:var(--rojo); color:var(--hueso); }
-  .boton:hover { background:var(--rojo2); }
-  .boton.oscuro { background:#07080a; border:1px solid #3a404c; }
-  .boton.oscuro:hover { border-color:var(--hueso); background:#07080a; }
-  .boton.verde { background:var(--verde); }
-  .boton.verde:hover { background:var(--verde2); }
-  .boton.grande { width:100%; font-size:clamp(15.5px,2.6vw,19px); padding:19px 18px; margin-top:20px; box-shadow:0 10px 28px rgba(185,28,28,.35); }
-  .boton.grande svg { width:24px; height:24px; flex:none; }
-  :focus-visible { outline:3px solid #fca5a5; outline-offset:2px; }
-  .nota { color:var(--suave); font-size:13.5px; margin-top:10px; text-align:center; }
-  .ia-dual { margin-top:16px; padding:14px 16px; border:1px solid var(--rojo); border-left:4px solid var(--rojo2); border-radius:12px; background:rgba(185,28,28,.10); }
-  .ia-dual b { color:var(--hueso); display:block; font-size:16px; margin-bottom:4px; }
-  .tarjeta .ia-dual p { color:var(--texto); font-size:14.5px; }
-
-  /* Video */
-  .marco { background:linear-gradient(135deg,var(--rojo),#5f0f0f); padding:6px; border-radius:18px; box-shadow:0 16px 40px rgba(0,0,0,.45); }
-  .marco video { display:block; width:100%; height:auto; aspect-ratio:16/9; background:#000; border-radius:13px; }
-
-  /* Tabla técnica */
-  table { width:100%; border-collapse:collapse; background:var(--panel); border:1px solid var(--borde); border-radius:14px; overflow:hidden; }
-  th, td { text-align:left; padding:12px 16px; border-bottom:1px solid var(--borde); vertical-align:top; font-size:15px; }
-  tr:last-child th, tr:last-child td { border-bottom:0; }
-  th { color:var(--suave); font-weight:600; width:38%; }
-  td { color:var(--hueso); overflow-wrap:anywhere; }
-  .huella { font:12.5px/1.5 Consolas,monospace; }
-
-  .dos { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:14px; }
-  .tarjeta h3 { color:var(--hueso); font-size:18px; margin-bottom:8px; }
-  .tarjeta p, .tarjeta li { color:var(--suave); font-size:14.5px; }
-  .tarjeta ul { margin:8px 0 0 18px; }
-  .tarjeta p + p { margin-top:9px; }
-
-  /* Guía de instalación: ilustraciones del aviso de Windows */
-  .aviso-win { background:#0b5394; color:#fff; border-radius:12px; padding:18px; display:flex; flex-direction:column; min-height:235px; }
-  .aviso-win b { font-size:19px; font-weight:600; display:block; margin-bottom:8px; }
-  .aviso-win p { font-size:13.5px; opacity:.93; }
-  .aviso-win .pie { margin-top:auto; display:flex; justify-content:flex-end; flex-wrap:wrap; gap:8px; padding-top:14px; }
-  .falso { border:1px solid rgba(255,255,255,.65); border-radius:3px; padding:6px 12px; font-size:13px; }
-  .tocar { outline:3px solid #fde047; outline-offset:4px; border-radius:3px; background:rgba(253,224,71,.18); font-weight:700; }
-  .enlace-falso { display:inline-block; text-decoration:underline; margin-top:10px; padding:2px 4px; font-size:14px; align-self:flex-start; }
-  .paso { display:flex; gap:10px; align-items:center; margin-bottom:10px; color:var(--hueso); font-weight:700; }
-  .num { flex:none; width:30px; height:30px; border-radius:50%; background:var(--rojo); display:grid; place-items:center; font-weight:800; }
-  .alerta { margin-top:14px; background:#2a1316; border:1px solid var(--rojo); border-radius:12px; padding:15px 17px; font-size:14.5px; }
-
-  /* Planes */
-  .camino { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:10px; margin-bottom:18px; list-style:none; }
-  .camino li { background:var(--panel2); border:1px solid var(--borde); border-radius:12px; padding:12px 14px; font-size:14px; color:var(--suave); }
-  .camino b { display:block; color:var(--hueso); }
-  .planes { display:grid; grid-template-columns:repeat(auto-fit,minmax(255px,1fr)); gap:16px; align-items:stretch; }
-  .plan { position:relative; display:flex; flex-direction:column; }
-  .plan.destacado { border-color:var(--rojo); box-shadow:0 0 0 2px var(--rojo); }
-  .cinta { position:absolute; top:-12px; right:16px; background:var(--rojo); color:var(--hueso); font-size:12px; font-weight:800; border-radius:999px; padding:3px 12px; }
-  .precio { font-size:31px; font-weight:800; color:var(--hueso); margin-top:2px; }
-  .usd { color:var(--suave); font-size:14.5px; }
-  .plan ul { flex:1; margin-bottom:16px; }
-  .plan .boton { width:100%; margin-top:9px; font-size:14px; }
-
-  /* Ventana de pago */
-  dialog { width:min(520px,calc(100% - 20px)); max-height:calc(100% - 20px); margin:auto; background:var(--panel); color:var(--texto);
-           border:1px solid var(--rojo); border-radius:16px; padding:0; }
-  dialog::backdrop { background:rgba(0,0,0,.78); }
-  .dentro { padding:20px; }
-  .titulo-pago { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; margin-bottom:12px; }
-  .titulo-pago h2 { margin:0; font-size:19px; }
-  .cerrar { background:none; border:1px solid var(--borde); color:var(--hueso); border-radius:9px; width:36px; height:36px; font-size:20px; cursor:pointer; flex:none; }
-  .qr { display:block; width:min(300px,100%); margin:0 auto; border-radius:12px; }
-  .dentro h3 { font-size:15.5px; color:var(--hueso); margin:18px 0 8px; }
-  .dato { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid var(--borde); }
-  .dato span { display:block; color:var(--suave); font-size:12.5px; }
-  .dato strong { color:var(--hueso); font-size:16px; overflow-wrap:anywhere; }
-  .copiar { flex:none; background:var(--panel2); border:1px solid #3a404c; color:var(--hueso); border-radius:8px; padding:7px 11px; font:600 13px inherit; font-family:inherit; cursor:pointer; }
-  .copiar:hover { border-color:var(--rojo2); }
-  .copiar.listo { background:var(--verde); border-color:var(--verde2); }
-  label { display:block; font-weight:700; color:var(--hueso); margin:18px 0 6px; font-size:14.5px; }
-  input { width:100%; background:var(--fondo); border:1px solid #3a404c; color:var(--hueso); border-radius:9px; padding:12px; font:16px Consolas,monospace; text-transform:uppercase; }
-  .ayuda { color:var(--suave); font-size:13px; margin-top:6px; }
-  .error { color:#fca5a5; font-size:13.5px; margin-top:6px; min-height:1.2em; }
-  .dentro .boton.verde { width:100%; margin-top:6px; }
-
-  /* Foro y novedades */
-  details { background:var(--panel); border:1px solid var(--borde); border-radius:12px; padding:13px 16px; margin-bottom:9px; }
-  summary { cursor:pointer; font-weight:700; color:var(--hueso); }
-  details p { color:var(--suave); margin-top:8px; font-size:14.5px; }
-  .titulillo { color:var(--hueso); margin:24px 0 8px; font-size:17px; }
-  .entrada { background:var(--panel); border:1px solid var(--borde); border-radius:14px; padding:16px; margin-bottom:12px; overflow-wrap:anywhere; }
-  .entrada h4 { color:var(--hueso); font-size:16px; }
-  .entrada small { color:var(--suave); font-size:12.5px; }
-  .entrada .texto { white-space:pre-wrap; margin-top:7px; font-size:14.5px; }
-  .respuesta { display:flex; gap:12px; margin-top:12px; padding:12px; border:1px solid var(--rojo); border-radius:12px; background:var(--panel2); }
-  .respuesta img { flex:none; width:44px; height:44px; border-radius:50%; object-fit:cover; border:2px solid var(--rojo); }
-  .fundador { display:inline-block; margin-left:7px; background:var(--rojo); color:var(--hueso); font-size:11px; font-weight:800; border-radius:999px; padding:1px 9px; }
-
-  footer { margin-top:44px; border-top:1px solid var(--borde); padding:26px 0 46px; color:var(--suave); font-size:13.5px; }
-  footer p + p { margin-top:9px; }
+  html { scroll-behavior:smooth; scroll-padding-top:76px; }
+  body { background:var(--bg); color:var(--tx); font:16px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",sans-serif; color-scheme:dark; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  a { color:var(--tx); text-underline-offset:3px; }
+  img, video { max-width:100%; }
+  :focus-visible { outline:3px solid #fca5a5; outline-offset:2px; border-radius:6px; }
   [hidden] { display:none !important; }
-  @media (max-width:560px) { .ficha-alta { flex-direction:column; text-align:center; } th, td { display:block; width:100%; } th { padding-bottom:0; border-bottom:0; } td { padding-top:3px; } }
-  /* Flujo: de la orden al resultado */
-  .flujo { display:grid; gap:16px; }
-  .flujo-fila { display:grid; grid-template-columns:1fr 1fr 1.35fr 1.25fr; gap:0; background:var(--panel); border:1px solid var(--borde); border-left:4px solid var(--rojo); border-radius:16px; overflow:hidden; }
-  .flujo-fila > div { padding:16px 18px; position:relative; }
-  .flujo-fila > div + div { border-left:1px solid var(--borde); }
-  .flujo-fila > div:not(:last-child)::after { content:"→"; position:absolute; right:-11px; top:50%; transform:translateY(-50%); width:22px; height:22px; border-radius:50%; background:var(--rojo); color:#fff; font-weight:800; font-size:13px; display:grid; place-items:center; z-index:1; }
-  .flujo-paso { display:block; font-size:11.5px; font-weight:800; letter-spacing:.6px; text-transform:uppercase; color:var(--rojo2); margin-bottom:6px; }
-  .flujo-fila h3 { color:var(--hueso); font-size:16px; margin-bottom:6px; }
-  .flujo-fila p, .flujo-fila li { color:var(--suave); font-size:14px; }
-  .flujo-fila ul { list-style:none; margin:0; padding:0; display:grid; gap:7px; }
-  .flujo-fila li::before { content:"✔"; color:var(--verde2); font-weight:800; margin-right:8px; }
-  .captura { display:block; width:100%; padding:0; border:1px solid var(--borde); border-radius:10px; overflow:hidden; background:#000; cursor:zoom-in; aspect-ratio:16/10; }
+  .caja { max-width:1120px; margin:0 auto; padding:0 20px; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+  /* Barra superior */
+  .barra { position:sticky; top:0; z-index:20; background:rgba(13,15,18,.86); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:1px solid var(--bd); }
+  .barra .caja { display:flex; align-items:center; gap:22px; height:62px; }
+  .marca { display:flex; align-items:center; gap:10px; font-weight:750; font-size:17px; text-decoration:none; letter-spacing:-.01em; flex:none; }
+  .marca img { width:28px; height:28px; }
+  .barra nav { display:flex; gap:4px; flex:1; }
+  .barra nav a { color:var(--mu); text-decoration:none; font-size:14px; padding:7px 10px; border-radius:8px; }
+  .barra nav a:hover { color:var(--tx); background:var(--sf); }
+  .barra .mini { flex:none; }
+  @media (max-width:900px) {
+    .barra .caja { height:auto; flex-wrap:wrap; gap:0 12px; padding-top:10px; }
+    .barra nav { order:3; flex-basis:100%; overflow-x:auto; scrollbar-width:none; margin:6px -20px 0; padding:0 14px 8px; }
+    .barra nav::-webkit-scrollbar { display:none; }
+    .barra nav a { white-space:nowrap; }
+    .barra .mini { margin-left:auto; }
+  }
+
+  /* Botones */
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; border:1px solid transparent; cursor:pointer; text-decoration:none; text-align:center;
+         font:650 15px/1.25 inherit; font-family:inherit; border-radius:11px; padding:13px 20px; color:#fff; background:var(--grad); transition:filter .15s, transform .15s, border-color .15s; }
+  .btn:hover { filter:brightness(1.1); }
+  .btn:active { transform:translateY(1px); }
+  .btn svg { width:20px; height:20px; flex:none; }
+  .btn.xl { font-size:16.5px; padding:17px 24px; box-shadow:0 12px 32px -10px rgba(220,38,38,.6); }
+  .btn.wa { background:var(--wa); color:#06281c; }
+  .btn.borde { background:transparent; border-color:var(--bd2); color:var(--tx); }
+  .btn.borde:hover { border-color:var(--tx); filter:none; }
+  .btn.borde.xl, .btn.wa.xl { box-shadow:none; }
+  .btn.chico { font-size:13.5px; padding:8px 14px; border-radius:9px; min-height:40px; }
+  .btn.ancho { width:100%; }
+
+  /* Tipografía de secciones */
+  section.bloque { padding:72px 0 0; }
+  .eyebrow { display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:650; color:var(--mu); letter-spacing:.02em; }
+  .eyebrow .punto { width:7px; height:7px; border-radius:50%; background:var(--r2); box-shadow:0 0 0 4px rgba(220,38,38,.2); }
+  h1 { font-size:clamp(32px,5.2vw,56px); line-height:1.04; letter-spacing:-.035em; font-weight:800; margin:16px 0 18px; text-wrap:balance; }
+  h1 em { font-style:normal; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h2 { font-size:clamp(25px,3.4vw,36px); line-height:1.12; letter-spacing:-.025em; font-weight:780; text-wrap:balance; }
+  .intro { color:var(--mu); max-width:640px; margin-top:10px; font-size:16.5px; }
+  .cabeza { margin-bottom:28px; }
+  .tarjeta { background:var(--sf); border:1px solid var(--bd); border-radius:var(--radio); padding:22px; }
+  .tarjeta h3 { font-size:17px; letter-spacing:-.01em; margin-bottom:6px; }
+  .tarjeta p { color:var(--mu); font-size:14.5px; }
+  .micro { color:var(--mu); font-size:13.5px; }
+
+  /* Hero */
+  .hero { display:grid; grid-template-columns:1.25fr .75fr; gap:56px; align-items:center; padding:56px 0 8px; }
+  .lead { font-size:clamp(16.5px,1.6vw,18.5px); color:#cfcac2; max-width:600px; }
+  .puntos { list-style:none; display:flex; flex-wrap:wrap; gap:10px; margin:24px 0 26px; }
+  .puntos li { border:1px solid var(--bd); background:var(--sf); border-radius:999px; padding:7px 14px; font-size:14px; color:var(--mu); }
+  .puntos b { color:var(--tx); }
+  .acciones { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .hero .micro { margin-top:14px; }
+  .sello { display:inline-flex; align-items:center; gap:8px; margin-top:18px; font-size:13px; color:#a7f3d0; border:1px solid rgba(52,211,153,.35); background:rgba(52,211,153,.07); border-radius:999px; padding:6px 13px; text-decoration:none; }
+  .sello svg { width:15px; height:15px; }
+  .telefono { position:relative; width:min(300px,100%); margin-left:auto; aspect-ratio:9/16; border-radius:34px; padding:9px; background:#050608; border:1px solid var(--bd2);
+              box-shadow:0 40px 80px -30px rgba(185,28,28,.45), 0 0 0 1px rgba(255,255,255,.03) inset; }
+  .telefono video { display:block; width:100%; height:100%; object-fit:cover; border-radius:26px; background:var(--sf); }
+  .etiqueta { position:absolute; left:50%; bottom:-14px; transform:translateX(-50%); white-space:nowrap; background:var(--sf); border:1px solid var(--bd2); border-radius:999px; padding:5px 12px; font-size:12px; color:var(--mu); }
+  @media (max-width:860px) {
+    .hero { grid-template-columns:1fr; gap:40px; padding-top:34px; }
+    .telefono { margin:0 auto; width:min(250px,72vw); }
+    .acciones .btn { flex:1 1 100%; }
+  }
+
+  /* Funciones */
+  .rejilla4 { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+  .rejilla4 .tarjeta { border-top:2px solid var(--r1); }
+  .num-dato { display:block; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--r2); margin-bottom:10px; }
+  @media (max-width:980px) { .rejilla4 { grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px) { .rejilla4 { grid-template-columns:1fr; } }
+
+  /* Ejemplos 9:16 */
+  .ejemplos { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .ejemplo { background:var(--sf); border:1px solid var(--bd); border-radius:18px; overflow:hidden; }
+  .ejemplo .vid { position:relative; aspect-ratio:9/16; background:#050608; }
+  .ejemplo video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .ejemplo .rubro { display:inline-block; margin-bottom:8px; color:var(--r2); font-size:11.5px; font-weight:750; letter-spacing:.08em; text-transform:uppercase; }
+  .ejemplo .pie { padding:16px 18px 18px; }
+  .ejemplo h3 { font-size:16.5px; margin-bottom:4px; }
+  .ejemplo p { color:var(--mu); font-size:14px; }
+  @media (max-width:760px) {
+    .ejemplos { grid-template-columns:repeat(3,78%); overflow-x:auto; scroll-snap-type:x mandatory; margin:0 -20px; padding:0 20px 8px; scrollbar-width:thin; }
+    .ejemplo { scroll-snap-align:center; }
+  }
+
+  /* Videos 16:9 (sin franja negra: el cuadro tiene la misma proporción que el video y lo llena) */
+  .videos { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .marco { border-radius:16px; overflow:hidden; border:1px solid var(--bd); background:var(--sf); }
+  .marco video { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; background:var(--sf); }
+  .marco figcaption { padding:12px 16px; font-size:14px; color:var(--mu); border-top:1px solid var(--bd); }
+  .marco figcaption b { color:var(--tx); }
+  @media (max-width:760px) { .videos { grid-template-columns:1fr; } }
+
+  /* Flujo con capturas */
+  .flujo { display:grid; gap:14px; }
+  .fila { display:grid; grid-template-columns:1fr 1fr 1.3fr 1.2fr; background:var(--sf); border:1px solid var(--bd); border-radius:16px; overflow:hidden; }
+  .fila > div { padding:18px; }
+  .fila > div + div { border-left:1px solid var(--bd); }
+  .paso-et { display:block; font-size:11.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--r2); margin-bottom:6px; }
+  .fila h3 { font-size:16px; margin-bottom:4px; }
+  .fila p, .fila li { color:var(--mu); font-size:14px; }
+  .fila ul { list-style:none; display:grid; gap:7px; }
+  .fila li { padding-left:20px; position:relative; }
+  .fila li::before { content:""; position:absolute; left:2px; top:.55em; width:9px; height:5px; border-left:2px solid var(--wa); border-bottom:2px solid var(--wa); transform:rotate(-45deg); }
+  .captura { display:block; width:100%; padding:0; border:1px solid var(--bd); border-radius:10px; overflow:hidden; background:#000; cursor:zoom-in; aspect-ratio:16/10; }
   .captura img { display:block; width:100%; height:100%; object-fit:cover; object-position:top; transition:transform .25s; }
-  .captura:hover img, .captura:focus-visible img { transform:scale(1.04); }
-  .captura:focus-visible { outline:2px solid var(--rojo2); outline-offset:2px; }
-  .pie-captura { display:block; font-size:12px; color:var(--suave); margin-top:6px; }
-  dialog.visor { padding:0; border:1px solid var(--borde); border-radius:14px; background:var(--fondo); max-width:min(1200px,94vw); max-height:92vh; }
+  .captura:hover img { transform:scale(1.04); }
+  @media (max-width:900px) { .fila { grid-template-columns:1fr 1fr; } .fila > div:nth-child(3) { border-left:0; } .fila > div:nth-child(n+3) { border-top:1px solid var(--bd); } }
+  @media (max-width:560px) { .fila { grid-template-columns:1fr; } .fila > div + div { border-left:0; border-top:1px solid var(--bd); } }
+  dialog.visor { padding:0; border:1px solid var(--bd); border-radius:14px; background:var(--bg); max-width:min(1200px,94vw); max-height:92vh; margin:auto; }
   dialog.visor::backdrop { background:rgba(0,0,0,.82); }
   dialog.visor img { display:block; max-width:100%; height:auto; }
-  dialog.visor .cerrar { position:sticky; top:8px; float:right; margin:8px; background:var(--rojo); color:#fff; border:0; border-radius:8px; padding:6px 12px; font-weight:800; cursor:pointer; }
-  @media (max-width:900px) { .flujo-fila { grid-template-columns:1fr 1fr; } .flujo-fila > div:nth-child(3) { border-left:0; } .flujo-fila > div:nth-child(n+3) { border-top:1px solid var(--borde); } .flujo-fila > div:nth-child(2)::after { display:none; } }
-  @media (max-width:560px) { .flujo-fila { grid-template-columns:1fr; } .flujo-fila > div + div { border-left:0; border-top:1px solid var(--borde); } .flujo-fila > div::after { display:none !important; } }
-  /* Lanzamiento */
-  .guia-corta { margin-top:12px; padding:14px 16px; border:1px solid var(--borde); border-radius:12px; background:var(--panel2); font-size:14px; color:var(--suave); }
-  .guia-corta b { color:var(--hueso); }
-  .guia-pasos { list-style:none; margin:10px 0 0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; }
-  .guia-pasos li { display:flex; align-items:center; gap:10px; padding:10px 12px; border:1px solid var(--borde); border-radius:10px; background:var(--panel); }
-  .guia-pasos .num { flex:none; width:26px; height:26px; border-radius:50%; background:var(--rojo); color:#fff; font-weight:700; font-size:13px; display:flex; align-items:center; justify-content:center; }
-  .guia-pasos span.txt { color:var(--hueso); font-size:13.5px; line-height:1.3; }
-  .unico { max-width:520px; margin:0 auto; }
-  .antes { color:var(--suave); text-decoration:line-through; font-size:16px; }
-  .precio small { font-size:15px; font-weight:600; color:var(--suave); }
-  .calc input[type=number] { text-transform:none; }
-  .calc label { margin-top:10px; }
-  .resultado { margin-top:16px; padding:16px; border:1px solid var(--rojo); border-radius:12px; background:rgba(185,28,28,.10); font-variant-numeric:tabular-nums; }
-  .resultado strong { display:block; font-size:28px; color:var(--hueso); }
-  .cambio { margin-top:16px; font-variant-numeric:tabular-nums; text-align:center; }
-  /* Rinde desde el primer día */
-  .valor { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; }
-  .valor .tarjeta { border-top:3px solid var(--rojo); }
-  .valor .grande { font-size:26px; font-weight:800; color:var(--hueso); display:block; margin-bottom:4px; }
-  .plan ul li.ia { color:var(--hueso); font-weight:700; }
+  dialog.visor .cerrar-visor { position:sticky; top:8px; float:right; margin:8px; }
+
+  /* Calculadora */
+  .calc { display:grid; grid-template-columns:1.1fr .9fr; gap:0; padding:0; overflow:hidden; }
+  .calc .entradas { padding:26px; display:grid; gap:20px; }
+  .deslizador label { display:flex; justify-content:space-between; gap:10px; font-size:14.5px; font-weight:600; margin-bottom:8px; }
+  .deslizador output { font-variant-numeric:tabular-nums; color:var(--tx); background:var(--sf2); border:1px solid var(--bd); border-radius:7px; padding:1px 9px; font-weight:700; min-width:76px; text-align:right; }
+  input[type=range] { -webkit-appearance:none; appearance:none; width:100%; height:6px; border-radius:99px; background:linear-gradient(90deg,var(--r2) var(--p,20%),var(--bd) var(--p,20%)); cursor:pointer; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; width:22px; height:22px; border-radius:50%; background:var(--tx); border:4px solid var(--r1); box-shadow:0 2px 8px rgba(0,0,0,.4); }
+  input[type=range]::-moz-range-thumb { width:16px; height:16px; border-radius:50%; background:var(--tx); border:4px solid var(--r1); }
+  .calc .salida { background:linear-gradient(160deg,rgba(185,28,28,.16),rgba(185,28,28,.04)); border-left:1px solid var(--bd); padding:26px; display:flex; flex-direction:column; justify-content:center; }
+  .grande { font-size:clamp(34px,4.6vw,48px); font-weight:800; letter-spacing:-.03em; line-height:1.05; font-variant-numeric:tabular-nums; }
+  .grande-sub { color:var(--mu); font-size:14.5px; margin-top:6px; }
+  .barras { margin-top:22px; display:grid; gap:12px; }
+  .barra-c span { display:flex; justify-content:space-between; font-size:13.5px; color:var(--mu); margin-bottom:5px; font-variant-numeric:tabular-nums; }
+  .barra-c i { display:block; height:10px; border-radius:99px; background:var(--bd2); transition:width .3s ease; }
+  .barra-c.vx i { background:var(--grad); }
+  .calc .ayuda { margin-top:18px; }
+  @media (max-width:820px) { .calc { grid-template-columns:1fr; } .calc .salida { border-left:0; border-top:1px solid var(--bd); } }
+
+  /* Stepper de instalación */
+  .stepper { display:grid; grid-template-columns:300px 1fr; gap:22px; align-items:start; }
+  .pasos { list-style:none; display:grid; gap:8px; counter-reset:p; }
+  .pasos button { width:100%; display:flex; gap:14px; align-items:flex-start; text-align:left; background:var(--sf); border:1px solid var(--bd); border-radius:12px; padding:14px 16px; color:var(--tx); font:inherit; cursor:pointer; transition:border-color .15s, background .15s; }
+  .pasos button:hover { border-color:var(--bd2); }
+  .pasos button[aria-current="step"] { border-color:var(--r2); background:linear-gradient(90deg,rgba(220,38,38,.12),transparent); }
+  .pasos .n { flex:none; width:28px; height:28px; border-radius:50%; display:grid; place-items:center; font-weight:800; font-size:13.5px; border:1px solid var(--bd2); color:var(--mu); }
+  .pasos button[aria-current="step"] .n, .pasos button.hecho .n { background:var(--grad); border-color:transparent; color:#fff; }
+  .pasos b { display:block; font-size:15px; }
+  .pasos small { color:var(--mu); font-size:13px; }
+  .escena { background:var(--sf); border:1px solid var(--bd); border-radius:16px; padding:22px; min-height:300px; display:flex; flex-direction:column; }
+  .escena .pantalla { flex:1; display:grid; place-items:center; background:#0a0c0f; border:1px solid var(--bd); border-radius:12px; padding:22px; }
+  .escena-pie { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:16px; flex-wrap:wrap; }
+  .escena-pie p { color:var(--mu); font-size:14px; flex:1 1 220px; }
+  .win { width:min(440px,100%); background:#0b5394; color:#fff; border-radius:6px; padding:20px; font-family:"Segoe UI",sans-serif; box-shadow:0 20px 40px rgba(0,0,0,.4); }
+  .win b { font-size:20px; font-weight:600; display:block; margin-bottom:8px; }
+  .win p { font-size:13.5px; opacity:.93; }
+  .win .pie { display:flex; justify-content:flex-end; gap:8px; margin-top:22px; flex-wrap:wrap; }
+  .falso { border:1px solid rgba(255,255,255,.65); border-radius:3px; padding:6px 14px; font-size:13px; }
+  .enlace-falso { display:inline-block; text-decoration:underline; margin-top:12px; font-size:14px; padding:2px 4px; }
+  .tocar { outline:3px solid #fde047; outline-offset:4px; border-radius:3px; background:rgba(253,224,71,.2); font-weight:700; animation:latido 1.6s ease-in-out infinite; }
+  @keyframes latido { 50% { outline-color:rgba(253,224,71,.35); } }
+  .archivo { display:flex; align-items:center; gap:14px; background:var(--sf2); border:1px solid var(--bd2); border-radius:10px; padding:14px 18px; width:min(420px,100%); }
+  .archivo img { width:38px; height:38px; }
+  .archivo b { display:block; font-size:14.5px; overflow-wrap:anywhere; }
+  .archivo small { color:var(--mu); }
+  .cursor { margin-left:auto; font-size:12px; color:#fde047; font-weight:700; white-space:nowrap; }
+  .alerta { margin-top:18px; border:1px solid rgba(220,38,38,.5); background:rgba(185,28,28,.08); border-radius:12px; padding:16px 18px; font-size:14.5px; color:#d8d3cb; }
+  @media (max-width:820px) { .archivo { padding:12px 14px; } .archivo b { font-size:13px; overflow-wrap:normal; word-break:break-all; } .cursor { display:none; } .stepper { grid-template-columns:1fr; } .pasos { grid-template-columns:repeat(3,1fr); } .pasos button { flex-direction:column; gap:8px; padding:12px; } .pasos small { display:none; } .pasos b { font-size:13.5px; } .escena { min-height:0; } }
+
+  /* Precios */
+  .camino { list-style:none; display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:22px; }
+  .camino li { border:1px solid var(--bd); border-radius:12px; padding:13px 15px; font-size:13.5px; color:var(--mu); background:var(--sf); }
+  .camino b { display:block; color:var(--tx); font-size:14.5px; }
+  @media (max-width:760px) { .camino { grid-template-columns:1fr 1fr; } }
+  .planes { display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:stretch; }
+  .plan { position:relative; display:flex; flex-direction:column; padding:28px; }
+  .plan.dest { border-color:rgba(220,38,38,.7); background:linear-gradient(180deg,rgba(185,28,28,.11),var(--sf) 45%); }
+  .cinta { position:absolute; top:-12px; left:28px; background:var(--grad); color:#fff; font-size:12px; font-weight:750; border-radius:999px; padding:3px 12px; }
+  .plan .region { font-size:14px; color:var(--mu); font-weight:600; }
+  .precio { font-size:clamp(34px,4vw,44px); font-weight:800; letter-spacing:-.03em; line-height:1.1; margin:6px 0 2px; font-variant-numeric:tabular-nums; }
+  .precio small { font-size:15px; font-weight:600; color:var(--mu); letter-spacing:0; }
+  .antes { color:var(--mu); text-decoration:line-through; font-size:15px; }
+  .plan ul { list-style:none; display:grid; gap:9px; align-content:start; margin:18px 0 22px; flex:1; }
+  .usd-nota { color:var(--mu); font-size:15px; }
+  .plan li { position:relative; padding-left:24px; font-size:14.5px; color:#d6d1c9; }
+  .plan li::before { content:""; position:absolute; left:3px; top:.5em; width:10px; height:5px; border-left:2px solid var(--wa); border-bottom:2px solid var(--wa); transform:rotate(-45deg); }
+  .plan .btn + .btn { margin-top:10px; }
+  .plan .micro { text-align:center; margin-top:10px; }
+  .cambio { margin-top:16px; text-align:center; }
+  @media (max-width:760px) { .planes { grid-template-columns:1fr; } }
+
+  /* Modal de transferencia */
+  dialog#pago { width:min(520px,calc(100% - 20px)); max-height:calc(100% - 20px); margin:auto; background:var(--sf); color:var(--tx); border:1px solid var(--bd2); border-radius:16px; padding:0; }
+  dialog#pago::backdrop { background:rgba(0,0,0,.78); backdrop-filter:blur(3px); }
+  .dentro { padding:22px; }
+  .titulo-pago { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; margin-bottom:6px; }
+  .titulo-pago h2 { font-size:20px; }
+  .cerrar { background:none; border:1px solid var(--bd2); color:var(--tx); border-radius:9px; width:36px; height:36px; font-size:20px; cursor:pointer; flex:none; }
+  .dentro h3 { font-size:14px; color:var(--mu); font-weight:650; margin:18px 0 4px; text-transform:uppercase; letter-spacing:.06em; }
+  .dato { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--bd); }
+  .dato span { display:block; color:var(--mu); font-size:12.5px; }
+  .dato strong { font-size:16px; overflow-wrap:anywhere; }
+  .copiar { flex:none; background:var(--sf2); border:1px solid var(--bd2); color:var(--tx); border-radius:8px; padding:7px 11px; font:600 13px inherit; font-family:inherit; cursor:pointer; }
+  .copiar:hover { border-color:var(--r2); }
+  .copiar.listo { background:var(--wa); border-color:var(--wa); color:#06281c; }
+  .dentro label { display:block; font-weight:700; margin:18px 0 6px; font-size:14.5px; }
+  .dentro input { width:100%; background:var(--bg); border:1px solid var(--bd2); color:var(--tx); border-radius:9px; padding:12px; font:16px Consolas,monospace; text-transform:uppercase; }
+  .ayuda { color:var(--mu); font-size:13px; margin-top:6px; }
+  .error { color:#fca5a5; font-size:13.5px; margin-top:6px; min-height:1.2em; }
+
+  /* FAQ y soporte */
+  .faq-grid { display:grid; grid-template-columns:1.4fr .9fr; gap:22px; align-items:start; }
+  details { background:var(--sf); border:1px solid var(--bd); border-radius:12px; margin-bottom:9px; }
+  details[open] { border-color:var(--bd2); }
+  summary { cursor:pointer; font-weight:650; padding:15px 46px 15px 18px; list-style:none; position:relative; }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:"+"; position:absolute; right:18px; top:50%; transform:translateY(-50%); color:var(--r2); font-size:22px; font-weight:400; line-height:1; }
+  details[open] summary::after { content:"−"; }
+  details p { color:var(--mu); padding:0 18px 16px; font-size:14.5px; }
+  .grupo { font-size:12.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--mu); font-weight:700; margin:4px 0 10px; }
+  .grupo + details { margin-top:0; }
+  .grupo.dos-g { margin-top:22px; }
+  .soporte { position:sticky; top:86px; }
+  .soporte .estado { display:inline-flex; align-items:center; gap:7px; font-size:12.5px; color:#a7f3d0; margin-bottom:10px; }
+  .soporte .estado::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--wa); box-shadow:0 0 0 4px rgba(52,211,153,.18); }
+  .soporte h3 { font-size:20px; }
+  .soporte .btn { margin-top:16px; }
+  .respaldo { margin-top:14px; font-size:13.5px; color:var(--mu); }
+  .entrada { background:var(--sf); border:1px solid var(--bd); border-radius:12px; padding:16px; margin-bottom:10px; overflow-wrap:anywhere; }
+  .entrada h4 { font-size:15.5px; }
+  .entrada small { color:var(--mu); font-size:12.5px; }
+  .entrada .texto { white-space:pre-wrap; margin-top:7px; font-size:14.5px; color:#d6d1c9; }
+  .respuesta { display:flex; gap:12px; margin-top:12px; padding:12px; border:1px solid rgba(220,38,38,.45); border-radius:12px; background:var(--sf2); }
+  .respuesta img { flex:none; width:40px; height:40px; border-radius:50%; object-fit:cover; }
+  .fundador { display:inline-block; margin-left:7px; background:var(--r1); color:#fff; font-size:11px; font-weight:750; border-radius:999px; padding:1px 9px; }
+  @media (max-width:860px) { .faq-grid { grid-template-columns:1fr; } .soporte { position:static; } }
+
+  /* Ficha técnica y nosotros */
+  .dos-col { display:grid; grid-template-columns:1.2fr .8fr; gap:18px; align-items:start; }
+  table { width:100%; border-collapse:separate; border-spacing:0; background:var(--sf); border:1px solid var(--bd); border-radius:14px; overflow:hidden; }
+  th, td { text-align:left; padding:12px 16px; border-bottom:1px solid var(--bd); vertical-align:top; font-size:14.5px; }
+  tr:last-child th, tr:last-child td { border-bottom:0; }
+  th { color:var(--mu); font-weight:600; width:38%; }
+  td { overflow-wrap:anywhere; }
+  .huella { font:12.5px/1.5 Consolas,monospace; }
+  .nosotros p + p { margin-top:10px; }
+  @media (max-width:860px) { .dos-col { grid-template-columns:1fr; } }
+  @media (max-width:560px) { th, td { display:block; width:100%; } th { padding-bottom:0; border-bottom:0; } td { padding-top:3px; } }
+
+  /* CTA final y pie */
+  .cierre { margin-top:72px; text-align:center; padding:44px 24px; border-radius:20px; border:1px solid var(--bd); background:radial-gradient(120% 140% at 50% 0%,rgba(185,28,28,.22),var(--sf) 60%); }
+  .cierre p { color:var(--mu); margin:10px auto 22px; max-width:560px; }
+  .cierre .acciones { justify-content:center; }
+  footer { margin-top:56px; border-top:1px solid var(--bd); padding:28px 0 48px; color:var(--mu); font-size:13.5px; }
+  footer p + p { margin-top:9px; }
+  footer a { color:var(--tx); }
+
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *, *::before, *::after { animation:none !important; transition:none !important; } }
 </style>
 </head>
 <body>
 
 <header class="barra">
   <div class="caja">
-    <a class="marca" href="#inicio"><img src="assets/icono.png" alt="">VortexSuite Pro</a>
-    <nav aria-label="Secciones"><a href="#video">Presentación</a><a href="#tecnica">Información</a><a href="#instalacion">Instalación</a><a href="#planes">Precio</a><a href="#ahorro">Ahorro</a><a href="links/">Enlaces</a><a href="#foro">Foro</a></nav>
+    <a class="marca" href="#inicio"><img src="assets/icono.png" alt="" width="28" height="28">VortexSuite Pro</a>
+    <nav aria-label="Secciones">
+      <a href="#ejemplos">Ejemplos</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#ahorro">Ahorro</a>
+      <a href="#instalar">Instalar</a>
+      <a href="#precio">Precio</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <a class="btn wa chico mini" data-wa="Hola, tengo una consulta sobre VortexSuite Pro." href="https://wa.me/595994403545" target="_blank" rel="noopener">WhatsApp 24 h</a>
   </div>
 </header>
 
 <main class="caja" id="inicio">
 
-  <section class="tarjeta ficha" aria-labelledby="titulo">
-    <div class="ficha-alta">
-      <img src="assets/icono.png" alt="Ícono rojo de VortexSuite Pro" width="104" height="104">
-      <div>
-        <h1 id="titulo">Tus videos para vender, listos en menos pasos</h1>
-        <p class="sub">Guion, voz y subtítulos en un solo programa para tu PC con Windows. Ahorrás horas de edición y publicás más seguido por 95.000 Gs al mes.</p>
-        <div id="verificado" hidden>
-          <span class="sello">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.4 8-8 9-4.600-1-8-4-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg>
-            Analizado · Sin amenazas detectadas
-          </span>
-          <span class="detalle-sello" id="detalle-analisis"></span>
-        </div>
-      </div>
-    </div>
-    <a class="boton grande" id="descargar" href="https://github.com/vargasuilian0-hub/vortexsuite-oficial/releases/download/v1.3.0/VortexSuite_Pro_Setup.exe">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg>
-      Descargar VortexSuite Pro 1.3.0 para probar en tu PC
-    </a>
-    <p class="nota">Ya trae Python y FFmpeg adentro. La descarga es libre: instalalo y comprobá que abre en tu PC antes de pagar. Para usarlo necesitás una licencia.<span id="peso"></span></p>
-    <div class="guia-corta">
-      <b>¿Cómo instalar en Windows?</b>
-      <ol class="guia-pasos">
-        <li><span class="num">1</span><span class="txt">Hacé clic en <b>«Más información»</b></span></li>
-        <li><span class="num">2</span><span class="txt">Clic en <b>«Ejecutar de todas formas»</b></span></li>
-      </ol>
-      <p class="nota" style="margin-top:8px;">Windows muestra este aviso con cualquier programa nuevo. Si en cambio dice «Control inteligente de aplicaciones», <a href="#instalacion">leé esto</a>.</p>
-    </div>
-    <div class="ia-dual" role="note">
-      <b>Motor de IA Plug &amp; Play, sin claves de API</b>
-      <p>Viene con FreeLLMAPI en modo sin clave y Pollinations. Instalás y pedís en español. Son servicios gratuitos de terceros con límites: si no responden, Vortex sigue con sus plantillas locales.</p>
-    </div>
-    <div class="ia-dual" role="note">
-      <b>Radar Viral sin gastar créditos</b>
-      <p>Mira títulos y vistas públicas de YouTube y de los perfiles de TikTok que le indiques, propone temas y títulos y arma el video.</p>
-    </div>
-    <div class="ia-dual" role="note">
-      <b>Estudio de Voz en tu PC y subtítulos palabra por palabra</b>
-      <p>Locuciones y subtítulos locales. La primera vez descargás sus componentes desde el programa (cerca de 840 MB).</p>
-    </div>
-    <div class="ia-dual" role="note">
-      <b>Influencer FX Studio: 5 estilos de 1 clic</b>
-      <p>Paris Glow, Teal &amp; Orange, Moody Dark, Clean Aesthetic y Vintage VHS, con el tipo de acabado que ves en Instagram y CapCut. Vortex no está afiliado a esas marcas.</p>
-    </div>
-  </section>
-
-  <section id="video" aria-labelledby="t-video">
-    <h2 id="t-video">Video de presentación</h2>
-    <div class="marco">
-      <video controls playsinline preload="metadata" width="1024" height="576" poster="assets/demo_portada.jpg?v=2">
-        <source src="assets/demo_vortex.mp4?v=2" type="video/mp4">
-        <a href="assets/demo_vortex.mp4?v=2">Ver el video de presentación</a>
-      </video>
-    </div>
-  </section>
-
-  <section id="tutorial" aria-labelledby="t-tutorial">
-    <h2 id="t-tutorial">Tutorial Paso a Paso (1 minuto)</h2>
-    <div class="marco">
-      <video controls playsinline preload="metadata" width="1280" height="720" poster="assets/tutorial_portada.jpg?v=122">
-        <source src="assets/tutorial_vortex.mp4?v=122" type="video/mp4">
-        <a href="assets/tutorial_vortex.mp4?v=122">Ver el tutorial paso a paso</a>
-      </video>
-    </div>
-    <p class="nota">Grabado en vivo sobre VortexSuite Pro 1.2.1 con datos de ejemplo: Cerebro IA Dual, Fábrica en Lote y Librería de Tendencias, Modo Influencer &amp; CapCut, Setter IA y Analizador Viral.</p>
-  </section>
-
-  <section id="flujo" aria-labelledby="t-flujo">
-    <h2 id="t-flujo">De la orden al resultado, en vivo</h2>
-    <p class="nota" style="text-align:left;margin:0 0 14px">Capturas reales del programa con datos de ejemplo. Tocá una captura para verla grande.</p>
-    <div class="flujo">
-      <article class="flujo-fila">
-        <div><span class="flujo-paso">1 · Tu orden</span><h3>Fábrica de Videos en Lote</h3><p>Pegás los datos de tu producto, elegís una plantilla comercial y cuántos videos querés.</p></div>
-        <div><span class="flujo-paso">2 · Motor Vortex IA</span><h3>Modo Vendedor</h3><p>El Cerebro IA Dual escribe un guion distinto para cada video y Vortex le pone voz, música y subtítulos.</p></div>
-        <div><span class="flujo-paso">3 · Captura real</span><button type="button" class="captura" data-grande="assets/capturas/cap_fabrica.png"><img src="assets/capturas/cap_fabrica.png" alt="Captura de la Fábrica de Videos en Lote con el selector del Cerebro IA Dual" loading="lazy" width="2880" height="1800"></button><span class="pie-captura">Fábrica en Lote + Cerebro IA Dual</span></div>
-        <div><span class="flujo-paso">4 · Resultados</span><ul><li>Videos verticales 1080×1920 en MP4</li><li>Guiones sin ganchos repetidos</li><li>Subtítulos palabra por palabra</li><li>Texto para publicar con hashtags</li></ul></div>
-      </article>
-      <article class="flujo-fila">
-        <div><span class="flujo-paso">1 · Tu orden</span><h3>Modo Influencer &amp; CapCut</h3><p>Pegás el enlace de un video de referencia y elegís tu grabación.</p></div>
-        <div><span class="flujo-paso">2 · Motor Vortex IA</span><h3>Modo Analista</h3><p>Saca la estructura del video sin copiar frases, corta los silencios y prepara la base para CapCut.</p></div>
-        <div><span class="flujo-paso">3 · Captura real</span><button type="button" class="captura" data-grande="assets/capturas/cap_influencer.png?v=121"><img src="assets/capturas/cap_influencer.png?v=121" alt="Captura del Modo Influencer y CapCut: Clonador por Video de Referencia, Cortador de Silencios y Base Limpia" loading="lazy" width="2880" height="2400"></button><span class="pie-captura">Clonador por referencia + Base Limpia CapCut</span></div>
-        <div><span class="flujo-paso">4 · Resultados</span><ul><li>Estructura editable para tu ficha</li><li>Grabación sin pausas muertas</li><li>Base 1080×1920 H.264 lista para CapCut</li><li>Sin textos ni marca de agua</li></ul></div>
-      </article>
-      <article class="flujo-fila">
-        <div><span class="flujo-paso">1 · Tu orden</span><h3>Asistente Setter IA</h3><p>Cargás tus datos de venta reales y pegás el mensaje que te escribió el cliente.</p></div>
-        <div><span class="flujo-paso">2 · Motor Vortex IA</span><h3>Modo Vendedor</h3><p>Prepara una respuesta corta con tus precios y una pregunta para seguir la conversación.</p></div>
-        <div><span class="flujo-paso">3 · Captura real</span><button type="button" class="captura" data-grande="assets/capturas/cap_setter.png"><img src="assets/capturas/cap_setter.png" alt="Captura del Asistente Setter IA con una respuesta preparada" loading="lazy" width="2880" height="3668"></button><span class="pie-captura">Setter IA y conexión con tus redes</span></div>
-        <div><span class="flujo-paso">4 · Resultados</span><ul><li>Respuesta lista para revisar y corregir</li><li>Usa solo tus datos: no inventa precios</li><li>Tope de 30 mensajes por día</li><li>Vos decidís cuándo enviar</li></ul></div>
-      </article>
-      <article class="flujo-fila">
-        <div><span class="flujo-paso">1 · Tu orden</span><h3>Analizador Viral</h3><p>Pegás un enlace de TikTok, Reels o Shorts, o el texto del video.</p></div>
-        <div><span class="flujo-paso">2 · Motor Vortex IA</span><h3>Modo Analista</h3><p>Desarma el video: gancho, llamados, cierre y lo que le faltó.</p></div>
-        <div><span class="flujo-paso">3 · Captura real</span><button type="button" class="captura" data-grande="assets/capturas/cap_viral.png"><img src="assets/capturas/cap_viral.png" alt="Captura del Analizador Viral con gancho, hashtags y guion nuevo" loading="lazy" width="2880" height="4282"></button><span class="pie-captura">Analizador Viral (links y hashtags)</span></div>
-        <div><span class="flujo-paso">4 · Resultados</span><ul><li>Gancho, llamados y CTA detectados</li><li>Oportunidades de mejora</li><li>Hashtags virales y de nicho</li><li>Guion nuevo 100% original</li></ul></div>
-      </article>
-    </div>
-    <dialog class="visor" id="visor" aria-label="Captura ampliada"><button type="button" class="cerrar" id="visor-cerrar">Cerrar ✕</button><img id="visor-img" alt=""></dialog>
-  </section>
-
-  <section id="rinde" aria-labelledby="t-rinde">
-    <h2 id="t-rinde">¿Por qué VortexSuite Pro rinde desde el primer día?</h2>
-    <div class="dos">
-      <div class="tarjeta">
-        <h3>⏱️ Ganá tiempo</h3>
-        <p>Pedí en español lo que necesitás y armá tu video vertical sin saltar de un programa a otro.</p>
-      </div>
-      <div class="tarjeta">
-        <h3>💡 Siempre con qué publicar</h3>
-        <p>El Radar Viral mira títulos y vistas públicas y te propone temas para tu rubro.</p>
-      </div>
-      <div class="tarjeta">
-        <h3>💰 Cuidá tu rentabilidad</h3>
-        <p>Un precio mensual fijo en guaraníes, sin cargar claves de API. Las funciones de IA gratuitas incluidas tienen límites de uso.</p>
-      </div>
-    </div>
-    <p class="nota">En Paraguay cada licencia dura 30 días y renovás cuando vos decidas.</p>
-    <p class="nota">VortexSuite Pro te ayuda a producir más contenido en menos tiempo. Las ventas dependen de tu producto, tu contenido y tu mercado.</p>
-  </section>
-
-  <section id="tecnica" aria-labelledby="t-tecnica">
-    <h2 id="t-tecnica">Información técnica</h2>
-    <table>
-      <tr><th scope="row">Nombre del paquete</th><td>VortexSuite_Pro_Setup.exe</td></tr>
-      <tr><th scope="row">Sistema operativo</th><td>Windows 10 / 11 - 64 bits</td></tr>
-      <tr><th scope="row">Idioma</th><td>Español</td></tr>
-      <tr><th scope="row">Licencia</th><td>Activación por Código Único</td></tr>
-      <tr><th scope="row">Versión</th><td>1.3.0</td></tr>
-      <tr><th scope="row">Fecha</th><td>05 dic. 2026</td></tr>
-      <tr id="fila-tamano" hidden><th scope="row">Tamaño de la descarga</th><td id="tamano"></td></tr>
-      <tr id="fila-huella" hidden><th scope="row">Huella SHA-256</th><td class="huella" id="huella"></td></tr>
-      <tr><th scope="row">Necesita</th><td>Internet (activación, voz e IA) y alrededor de 1 GB libre en el disco</td></tr>
-    </table>
-  </section>
-
-  <section class="dos" aria-label="Sobre VortexSuite">
-    <div class="tarjeta">
-      <h3>Quiénes Somos</h3>
-      <p>VortexSuite Labs es la marca con la que Uilian Vargas desarrolla y vende VortexSuite Pro desde Coronel Oviedo, Paraguay.</p>
-      <p>Hacemos una herramienta de escritorio para producir contenido: ponés tus propios clips, contás qué vendés y el programa arma videos verticales con guion, voz y subtítulos. No prometemos viralidad ni ventas.</p>
-    </div>
-    <div class="tarjeta">
-      <h3>Nuestro Alcance</h3>
-      <ul>
-        <li>Para creadores, tiendas online, dropshipping, productos físicos e infoproductos.</li>
-        <li>En Paraguay: pago por QR, alias o transferencia.</li>
-        <li>Desde el exterior: pago con tarjeta por Hotmart.</li>
-        <li>Soporte por WhatsApp para instalar y usar el programa, las 24 horas.</li>
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="titulo">
+    <div>
+      <p class="eyebrow"><span class="punto"></span>Versión 1.3.0 · Windows 10 y 11</p>
+      <h1 id="titulo">Tus videos de venta, hechos en tu PC y <em>sin pagar APIs</em></h1>
+      <p class="lead">Bajás VortexSuite Pro una sola vez y queda instalado en tu computadora. Ponés tus clips, contás qué vendés y te arma videos verticales con guion, voz y subtítulos. No cargás claves de API ni pagás por cada video.</p>
+      <ul class="puntos">
+        <li><b>US$ 0</b> en APIs, siempre</li>
+        <li><b>95.000 Gs</b> al mes, fijo</li>
+        <li>Lo probás <b>antes de pagar</b></li>
       </ul>
+      <div class="acciones">
+        <a class="btn xl" id="descargar" href="https://github.com/vargasuilian0-hub/vortexsuite-oficial/releases/download/v1.3.0/VortexSuite_Pro_Setup.exe">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14"/></svg>
+          Descargar gratis la 1.3.0
+        </a>
+        <a class="btn borde xl" href="#precio">Ver precio</a>
+      </div>
+      <p class="micro"><span id="peso">236.3 MB</span> · Python y FFmpeg ya vienen adentro · Si Windows muestra un aviso azul, <a href="#instalar">son 2 clics</a>.</p>
+      <a class="sello" href="#ficha" id="verificado">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+        <span id="detalle-analisis">Huella SHA-256 verificada el 06/12/2026</span>
+      </a>
+    </div>
+    <div class="telefono">
+      <video class="auto" muted loop playsinline preload="metadata" poster="assets/ejemplos/hero.jpg" width="540" height="960" aria-label="Video vertical de ejemplo hecho con VortexSuite Pro">
+        <source src="assets/ejemplos/hero.mp4" type="video/mp4">
+      </video>
+      <span class="etiqueta">Salida real del programa · 1080×1920</span>
     </div>
   </section>
 
-  <section id="instalacion" aria-labelledby="t-instalacion">
-    <h2 id="t-instalacion">Guía Visual de Instalación en 2 Clics</h2>
-    <p class="nota" style="text-align:left;margin:0 0 14px">El instalador está firmado con un certificado propio (no de una autoridad de confianza), así que Windows puede mostrar el aviso azul de SmartScreen. Descargalo solo desde esta página. Las imágenes son ilustraciones del aviso.</p>
-    <div class="dos">
-      <div>
-        <div class="paso"><span class="num">1</span> Tocá «Más información»</div>
-        <div class="aviso-win" role="img" aria-label="Ilustración: en el aviso Windows protegió su PC se toca Más información">
-          <b>Windows protegió su PC</b>
-          <p>SmartScreen de Microsoft Defender impidió el inicio de una aplicación no reconocida.</p>
-          <span class="enlace-falso tocar">Más información</span>
-          <div class="pie"><span class="falso">No ejecutar</span></div>
+  <!-- QUÉ TRAE -->
+  <section class="bloque" aria-labelledby="t-trae">
+    <div class="cabeza">
+      <h2 id="t-trae">Lo que trae la 1.3.0</h2>
+      <p class="intro">La voz y los subtítulos se procesan en tu PC. Para la IA de textos usa servicios gratuitos que ya vienen configurados, así que no tenés que crear cuentas ni cargar claves.</p>
+    </div>
+    <div class="rejilla4">
+      <div class="tarjeta"><span class="num-dato">IA sin claves</span><h3>Motor de IA listo para usar</h3><p>Trae FreeLLMAPI en modo sin clave y Pollinations. Pedís en español. Si esos servicios gratuitos no responden, Vortex sigue con sus plantillas locales.</p></div>
+      <div class="tarjeta"><span class="num-dato">Ideas</span><h3>Radar Viral</h3><p>Mira títulos y vistas públicas de YouTube y de los perfiles de TikTok que le indiques, y te propone temas y títulos para tu rubro.</p></div>
+      <div class="tarjeta"><span class="num-dato">En tu PC</span><h3>Estudio de Voz y subtítulos</h3><p>Locuciones y subtítulos palabra por palabra generados en tu computadora. La primera vez bajás sus componentes desde el programa (unos 840 MB).</p></div>
+      <div class="tarjeta"><span class="num-dato">1 clic</span><h3>Influencer FX Studio</h3><p>Cinco estilos de color: Paris Glow, Teal &amp; Orange, Moody Dark, Clean Aesthetic y Vintage VHS. Vortex no está afiliado a Instagram ni a CapCut.</p></div>
+    </div>
+  </section>
+
+  <!-- EJEMPLOS 9:16 -->
+  <section class="bloque" id="ejemplos" aria-labelledby="t-ejemplos">
+    <div class="cabeza">
+      <h2 id="t-ejemplos">Así quedan, rubro por rubro</h2>
+      <p class="intro">Tres videos 9:16 que salieron del programa con clips de muestra. Para tu negocio cambiás los clips y los datos por los tuyos.</p>
+    </div>
+    <div class="ejemplos">
+      <article class="ejemplo">
+        <div class="vid">
+          <video class="auto" muted loop playsinline preload="none" poster="assets/ejemplos/comida.jpg" width="540" height="960" aria-label="Ejemplo de video vertical para comida casera">
+            <source src="assets/ejemplos/comida.mp4" type="video/mp4">
+          </video>
         </div>
+        <div class="pie"><span class="rubro">Comida casera</span><h3>Lomiterías, rotiserías y venta por encargo</h3><p>Receta rápida con gancho arriba y subtítulos grandes, para publicar el menú del día.</p></div>
+      </article>
+      <article class="ejemplo">
+        <div class="vid">
+          <video class="auto" muted loop playsinline preload="none" poster="assets/ejemplos/ferreteria.jpg" width="540" height="960" aria-label="Ejemplo de video vertical para ferretería">
+            <source src="assets/ejemplos/ferreteria.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="pie"><span class="rubro">Ferretería</span><h3>Ferreterías, pinturerías y construcción</h3><p>Problema, producto y antes y después, justo cuando arrancan las lluvias y las goteras.</p></div>
+      </article>
+      <article class="ejemplo">
+        <div class="vid">
+          <video class="auto" muted loop playsinline preload="none" poster="assets/ejemplos/negocio.jpg" width="540" height="960" aria-label="Ejemplo de video vertical para un servicio">
+            <source src="assets/ejemplos/negocio.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="pie"><span class="rubro">Servicios</span><h3>Servicios y productos digitales</h3><p>Una pregunta que duele, la pantalla del producto y un llamado claro a escribirte.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- VIDEOS -->
+  <section class="bloque" id="video" aria-labelledby="t-video">
+    <div class="cabeza"><h2 id="t-video">Miralo funcionando</h2></div>
+    <div class="videos">
+      <figure class="marco">
+        <video controls playsinline preload="metadata" width="1024" height="576" poster="assets/demo_portada.jpg?v=2">
+          <source src="assets/demo_vortex.mp4?v=2" type="video/mp4">
+          <a href="assets/demo_vortex.mp4?v=2">Ver el video de presentación</a>
+        </video>
+        <figcaption><b>Presentación</b> · 10 segundos</figcaption>
+      </figure>
+      <figure class="marco">
+        <video controls playsinline preload="metadata" width="1280" height="720" poster="assets/tutorial_portada.jpg?v=122">
+          <source src="assets/tutorial_vortex.mp4?v=122" type="video/mp4">
+          <a href="assets/tutorial_vortex.mp4?v=122">Ver el tutorial paso a paso</a>
+        </video>
+        <figcaption><b>Tutorial paso a paso</b> · 1 minuto, con datos de ejemplo. Se grabó en una versión anterior: en la 1.3.0 algunas pantallas cambian un poco.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- FLUJO -->
+  <section class="bloque" id="como-funciona" aria-labelledby="t-flujo">
+    <div class="cabeza">
+      <h2 id="t-flujo">De lo que pedís al video terminado</h2>
+      <p class="intro">Capturas reales del programa con datos de ejemplo. Tocá una para verla grande.</p>
+    </div>
+    <div class="flujo">
+      <article class="fila">
+        <div><span class="paso-et">1 · Tu pedido</span><h3>Fábrica de Videos en Lote</h3><p>Pegás los datos de tu producto, elegís una plantilla comercial y cuántos videos querés.</p></div>
+        <div><span class="paso-et">2 · Motor Vortex</span><h3>Modo Vendedor</h3><p>Escribe un guion distinto para cada video y le pone voz, música y subtítulos.</p></div>
+        <div><span class="paso-et">3 · Captura real</span><button type="button" class="captura" data-grande="assets/capturas/cap_fabrica.png"><img src="assets/capturas/cap_fabrica.png" alt="Captura de la Fábrica de Videos en Lote" loading="lazy" width="2880" height="1800"></button></div>
+        <div><span class="paso-et">4 · Lo que te llevás</span><ul><li>Videos 1080×1920 en MP4</li><li>Guiones sin ganchos repetidos</li><li>Subtítulos palabra por palabra</li><li>Texto para publicar con hashtags</li></ul></div>
+      </article>
+      <article class="fila">
+        <div><span class="paso-et">1 · Tu pedido</span><h3>Modo Influencer y CapCut</h3><p>Pegás el enlace de un video de referencia y elegís tu grabación.</p></div>
+        <div><span class="paso-et">2 · Motor Vortex</span><h3>Modo Analista</h3><p>Saca la estructura del video sin copiar frases, corta los silencios y deja la base lista para CapCut.</p></div>
+        <div><span class="paso-et">3 · Captura real</span><button type="button" class="captura" data-grande="assets/capturas/cap_influencer.png?v=121"><img src="assets/capturas/cap_influencer.png?v=121" alt="Captura del Modo Influencer y CapCut" loading="lazy" width="2880" height="2400"></button></div>
+        <div><span class="paso-et">4 · Lo que te llevás</span><ul><li>Estructura editable</li><li>Grabación sin pausas muertas</li><li>Base 1080×1920 H.264</li><li>Sin textos ni marca de agua</li></ul></div>
+      </article>
+      <article class="fila">
+        <div><span class="paso-et">1 · Tu pedido</span><h3>Asistente Setter IA</h3><p>Cargás tus datos de venta y pegás el mensaje que te mandó el cliente.</p></div>
+        <div><span class="paso-et">2 · Motor Vortex</span><h3>Modo Vendedor</h3><p>Prepara una respuesta corta con tus precios y una pregunta para seguir la charla.</p></div>
+        <div><span class="paso-et">3 · Captura real</span><button type="button" class="captura" data-grande="assets/capturas/cap_setter.png"><img src="assets/capturas/cap_setter.png" alt="Captura del Asistente Setter IA" loading="lazy" width="2880" height="3668"></button></div>
+        <div><span class="paso-et">4 · Lo que te llevás</span><ul><li>Respuesta para revisar y corregir</li><li>Usa solo tus datos, no inventa precios</li><li>Hasta 30 mensajes por día</li><li>Vos decidís cuándo enviar</li></ul></div>
+      </article>
+      <article class="fila">
+        <div><span class="paso-et">1 · Tu pedido</span><h3>Analizador Viral</h3><p>Pegás un enlace de TikTok, Reels o Shorts, o el texto del video.</p></div>
+        <div><span class="paso-et">2 · Motor Vortex</span><h3>Modo Analista</h3><p>Desarma el video: gancho, llamados, cierre y lo que le faltó.</p></div>
+        <div><span class="paso-et">3 · Captura real</span><button type="button" class="captura" data-grande="assets/capturas/cap_viral.png"><img src="assets/capturas/cap_viral.png" alt="Captura del Analizador Viral" loading="lazy" width="2880" height="4282"></button></div>
+        <div><span class="paso-et">4 · Lo que te llevás</span><ul><li>Gancho y llamados detectados</li><li>Qué mejorar</li><li>Hashtags de nicho</li><li>Un guion nuevo y propio</li></ul></div>
+      </article>
+    </div>
+    <dialog class="visor" id="visor" aria-label="Captura ampliada"><button type="button" class="btn chico cerrar-visor" id="visor-cerrar">Cerrar</button><img id="visor-img" alt=""></dialog>
+  </section>
+
+  <!-- CALCULADORA -->
+  <section class="bloque" id="ahorro" aria-labelledby="t-ahorro">
+    <div class="cabeza">
+      <h2 id="t-ahorro">¿Cuánto pagás hoy en herramientas?</h2>
+      <p class="intro">Mové cada barra según lo que pagás por mes, en dólares. Los valores cargados son un ejemplo.</p>
+    </div>
+    <div class="tarjeta calc">
+      <div class="entradas">
+        <div class="deslizador"><label for="c-texto">IA para textos y guiones <output for="c-texto" id="o-texto"></output></label><input id="c-texto" class="gasto" type="range" min="0" max="100" step="1" value="20"></div>
+        <div class="deslizador"><label for="c-voz">Voces <output for="c-voz" id="o-voz"></output></label><input id="c-voz" class="gasto" type="range" min="0" max="100" step="1" value="22"></div>
+        <div class="deslizador"><label for="c-subs">Subtítulos y edición <output for="c-subs" id="o-subs"></output></label><input id="c-subs" class="gasto" type="range" min="0" max="100" step="1" value="10"></div>
+        <div class="deslizador"><label for="c-img">Imágenes con IA <output for="c-img" id="o-img"></output></label><input id="c-img" class="gasto" type="range" min="0" max="100" step="1" value="10"></div>
       </div>
-      <div>
-        <div class="paso"><span class="num">2</span> Tocá «Ejecutar de todas formas»</div>
-        <div class="aviso-win" role="img" aria-label="Ilustración: luego se toca Ejecutar de todas formas">
-          <b>Windows protegió su PC</b>
-          <p>Aplicación: VortexSuite_Pro_Setup.exe<br>Editor: Editor desconocido</p>
-          <div class="pie"><span class="falso tocar">Ejecutar de todas formas</span><span class="falso">No ejecutar</span></div>
+      <div class="salida" aria-live="polite">
+        <div class="grande" id="ahorro-anual">US$ 540</div>
+        <p class="grande-sub" id="ahorro-detalle">menos por año</p>
+        <p class="grande-sub" id="ahorro-gs" hidden></p>
+        <div class="barras">
+          <div class="barra-c"><span><b>Hoy</b><em id="b-hoy-t">US$ 62/mes</em></span><i id="b-hoy" style="width:100%"></i></div>
+          <div class="barra-c vx"><span><b>Con Vortex</b><em>US$ 17/mes · US$ 0 en APIs</em></span><i id="b-vx" style="width:27%"></i></div>
+        </div>
+        <p class="ayuda">Cuenta simple: lo que pagás hoy menos USD 17, por 12 meses. Vortex no reemplaza todas las funciones de cualquier herramienta paga y las IA gratuitas incluidas tienen límites de uso.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTALACIÓN: STEPPER -->
+  <section class="bloque" id="instalar" aria-labelledby="t-instalar">
+    <div class="cabeza">
+      <h2 id="t-instalar">Instalarlo en Windows, paso a paso</h2>
+      <p class="intro">El instalador tiene una firma propia, no de una autoridad que Windows ya conozca. Por eso puede aparecer el aviso azul de SmartScreen. Bajalo solo desde esta página.</p>
+    </div>
+    <div class="stepper">
+      <ol class="pasos" id="pasos">
+        <li><button type="button" data-paso="0" aria-current="step"><span class="n">1</span><span><b>Abrí el instalador</b><small>Doble clic en el archivo que bajaste</small></span></button></li>
+        <li><button type="button" data-paso="1"><span class="n">2</span><span><b>«Más información»</b><small>Tocá el texto subrayado</small></span></button></li>
+        <li><button type="button" data-paso="2"><span class="n">3</span><span><b>«Ejecutar de todas formas»</b><small>Y seguís el instalador</small></span></button></li>
+      </ol>
+      <div class="escena" aria-live="polite">
+        <div class="pantalla">
+          <div class="vista" data-vista="0">
+            <div class="archivo"><img src="assets/icono.png" alt="" width="38" height="38"><div><b>VortexSuite_Pro_Setup.exe</b><small>236.3 MB · Descargas</small></div><span class="cursor">Doble clic</span></div>
+          </div>
+          <div class="vista" data-vista="1" hidden>
+            <div class="win" role="img" aria-label="Ilustración del aviso Windows protegió su PC, con Más información resaltado">
+              <b>Windows protegió su PC</b>
+              <p>SmartScreen de Microsoft Defender impidió el inicio de una aplicación no reconocida.</p>
+              <span class="enlace-falso tocar">Más información</span>
+              <div class="pie"><span class="falso">No ejecutar</span></div>
+            </div>
+          </div>
+          <div class="vista" data-vista="2" hidden>
+            <div class="win" role="img" aria-label="Ilustración del aviso con el botón Ejecutar de todas formas resaltado">
+              <b>Windows protegió su PC</b>
+              <p>Aplicación: VortexSuite_Pro_Setup.exe<br>Editor: Editor desconocido</p>
+              <div class="pie"><span class="falso tocar">Ejecutar de todas formas</span><span class="falso">No ejecutar</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="escena-pie">
+          <p id="paso-texto">Buscá el archivo en tu carpeta de Descargas y abrilo con doble clic.</p>
+          <button type="button" class="btn chico" id="paso-sig">Siguiente paso</button>
         </div>
       </div>
     </div>
     <div class="alerta">
-      <strong>¿El aviso dice «Control inteligente de aplicaciones»?</strong> Ese es otro bloqueo de Windows 11 y no tiene botón para continuar. No hace falta que apagues las protecciones de tu computadora:
-      <a id="consulta-bloqueo" href="https://wa.me/595987469038?text=Hola%2C%20Windows%20me%20bloquea%20el%20instalador%20de%20VortexSuite%20Pro%20con%20el%20Control%20inteligente%20de%20aplicaciones." target="_blank" rel="noopener">escribinos antes de pagar</a>.
+      <strong>¿El aviso dice «Control inteligente de aplicaciones»?</strong> Es otro bloqueo de Windows 11 y no trae botón para seguir. No apagues las protecciones de tu PC:
+      <a data-wa="Hola, Windows me bloquea el instalador de VortexSuite Pro con el Control inteligente de aplicaciones." href="https://wa.me/595994403545" target="_blank" rel="noopener">escribinos por WhatsApp antes de pagar</a> y lo vemos juntos.
     </div>
   </section>
 
-  <section id="planes" aria-labelledby="t-planes">
-    <h2 id="t-planes">Plan Único Mensual de Lanzamiento</h2>
+  <!-- PRECIOS -->
+  <section class="bloque" id="precio" aria-labelledby="t-precio">
+    <div class="cabeza">
+      <h2 id="t-precio">Un plan, dos formas de pagar</h2>
+      <p class="intro">Mismo programa y mismas funciones. Elegís según desde dónde pagás.</p>
+    </div>
     <ol class="camino">
-      <li><b>1. Descargá e instalá</b>Probá primero que abra en tu PC.</li>
-      <li><b>2. Copiá tu Código Único</b>Aparece en la pantalla de activación.</li>
-      <li><b>3. Pagá</b>Mandá el comprobante y el código.</li>
-      <li><b>4. Activá</b>Te enviamos la clave.</li>
+      <li><b>1. Instalá</b>Fijate que abra en tu PC.</li>
+      <li><b>2. Copiá tu Código Único</b>Sale en la pantalla de activación.</li>
+      <li><b>3. Pagá</b>Y mandá el comprobante con el código.</li>
+      <li><b>4. Activá</b>Te llega la clave por WhatsApp.</li>
     </ol>
-    <article class="tarjeta plan destacado unico">
-      <span class="cinta">Lanzamiento</span>
-      <h3>En Paraguay</h3>
-      <p class="antes">150.000 Gs</p>
-      <div class="precio">95.000 Gs <small>/ mes, precio fijo</small></div>
-      <p class="usd">Desde el exterior: <strong>USD 17 / mes</strong> con tarjeta por Hotmart · 1 PC</p>
-      <ul><li class="ia">Motor de IA sin claves de API</li><li>Radar Viral</li><li>Estudio de Voz y subtítulos palabra por palabra</li><li>Influencer FX Studio: 5 estilos de 1 clic</li><li>Asistente Setter IA (máx. 30 mensajes/día)</li><li>Fábrica de Videos y Analizador Viral</li></ul>
-      <a class="boton verde grande" id="pagar-wa" href="https://wa.me/595987469038?text=Hola%2C%20quiero%20el%20Plan%20Mensual%20de%20Lanzamiento%20de%20VortexSuite%20Pro%20(95.000%20Gs)." target="_blank" rel="noopener">Activar en Paraguay · 95.000 Gs/mes</a>
-      <p class="nota" style="text-align:center;font-size:12.5px;margin-top:6px;">Coordinás el pago por WhatsApp · 1 PC</p>
-      <button type="button" class="boton oscuro" id="ver-datos">Ver datos de transferencia</button>
-      <a class="boton grande" id="pagar-hotmart" href="https://wa.me/595987469038?text=Hello%20%2F%20Hola%2C%20quiero%20el%20plan%20mensual%20de%20VortexSuite%20Pro%20(USD%2017)%20con%20tarjeta.%20%C2%BFMe%20pas%C3%A1s%20el%20link%20de%20Hotmart%3F" target="_blank" rel="noopener">Pagar con tarjeta · USD 17/mes</a>
-      <p class="nota" style="text-align:center;font-size:12.5px;margin-top:6px;">Pago por Hotmart</p>
-    </article>
-    <p class="nota cambio" id="cambio" hidden></p>
-    <p class="nota">El precio en guaraníes es fijo y no cambia con la cotización. En Paraguay no hay cobros automáticos. En Hotmart valen el precio y las condiciones que muestra su página antes de pagar.</p>
+    <div class="planes">
+      <article class="tarjeta plan dest">
+        <span class="cinta">Precio de lanzamiento</span>
+        <p class="region">En Paraguay · transferencia, alias o QR</p>
+        <div class="precio">95.000 Gs <small>/ mes</small></div>
+        <p class="antes">150.000 Gs</p>
+        <ul>
+          <li>Precio fijo en guaraníes, no cambia con el dólar</li>
+          <li>Sin cobros automáticos: renovás cuando quieras</li>
+          <li>Todas las funciones de la 1.3.0</li>
+          <li>Setter IA: hasta 30 mensajes por día</li>
+          <li>Licencia para 1 PC, 30 días</li>
+        </ul>
+        <button type="button" class="btn ancho xl" id="ver-datos">Pagar por transferencia</button>
+        <a class="btn wa ancho" data-wa="Hola, quiero el Plan Mensual de VortexSuite Pro (95.000 Gs)." href="https://wa.me/595994403545" target="_blank" rel="noopener">Consultar primero por WhatsApp</a>
+      </article>
+      <article class="tarjeta plan">
+        <p class="region">Desde el exterior · tarjeta</p>
+        <div class="precio">USD 17 <small>/ mes</small></div>
+        <p class="usd-nota">Pago internacional con tarjeta</p>
+        <ul>
+          <li>Pago con tarjeta por Hotmart</li>
+          <li>Clave de 7 días mientras corre la garantía, después la de tu plan</li>
+          <li>Todas las funciones de la 1.3.0</li>
+          <li>Licencia para 1 PC</li>
+        </ul>
+        <a class="btn borde ancho xl" id="pagar-hotmart" href="https://wa.me/595994403545" target="_blank" rel="noopener">Pagar con tarjeta · USD 17/mes</a>
+        <p class="micro">En Hotmart valen el precio y las condiciones que ves antes de pagar.</p>
+      </article>
+    </div>
+    <p class="micro cambio" id="cambio" hidden></p>
   </section>
 
-  <section id="ahorro" aria-labelledby="t-ahorro">
-    <h2 id="t-ahorro">Pagás US$ 0 en APIs extra</h2>
-    <div class="tarjeta calc">
-      <p>Poné lo que pagás hoy por mes, en dólares. Las cifras cargadas son un ejemplo.</p>
-      <div class="dos">
-        <div><label for="c-texto">IA para textos y guiones</label><input id="c-texto" class="gasto" type="number" min="0" inputmode="decimal" value="20"></div>
-        <div><label for="c-voz">Voces</label><input id="c-voz" class="gasto" type="number" min="0" inputmode="decimal" value="22"></div>
-        <div><label for="c-subs">Subtítulos y edición</label><input id="c-subs" class="gasto" type="number" min="0" inputmode="decimal" value="10"></div>
-        <div><label for="c-img">Imágenes con IA</label><input id="c-img" class="gasto" type="number" min="0" inputmode="decimal" value="10"></div>
+  <!-- PREGUNTAS Y SOPORTE -->
+  <section class="bloque" id="preguntas" aria-labelledby="t-preguntas">
+    <div class="cabeza"><h2 id="t-preguntas">Preguntas frecuentes</h2></div>
+    <div class="faq-grid">
+      <div>
+        <p class="grupo">Pago y soporte en Paraguay</p>
+        <details><summary>¿Cómo pago desde Paraguay?</summary><p>Por transferencia SIPAP, alias (número de cédula) o QR a Banco Familiar / Eko: 95.000 Gs. Después mandás el comprobante y tu Código Único por WhatsApp al 0994 403 545 y te enviamos la clave.</p></details>
+        <details><summary>¿El precio cambia si sube el dólar?</summary><p>No. En Paraguay pagás 95.000 Gs fijos por mes. No hay cobros automáticos: cada licencia dura 30 días y renovás cuando vos decidas.</p></details>
+        <details><summary>¿A qué WhatsApp escribo y a qué hora?</summary><p>Al 0994 403 545, a cualquier hora. Te responde el asistente de VortexSuite, que recuerda tu conversación y te pasa con una persona cuando hace falta. Si no te llega respuesta, el respaldo directo es el 0987 469 038. No necesitás cuenta de GitHub ni de ningún otro sitio.</p></details>
+        <details><summary>¿Puedo pagar con tarjeta o desde otro país?</summary><p>Sí: USD 17 por mes con tarjeta a través de Hotmart. En Hotmart valen el precio y las condiciones que muestra su página antes de pagar.</p></details>
+        <details><summary>¿Me puedo arrepentir de la compra?</summary><p>Sí, dentro de los 7 días corridos o 5 días hábiles desde que recibís la clave, según la ley. El detalle está en las <a href="assets/condiciones.pdf">condiciones de venta (PDF)</a>.</p></details>
+        <p class="grupo dos-g">Sobre el programa</p>
+        <details><summary>¿Qué necesito para usarlo?</summary><p>Una PC con Windows 10 u 11 de 64 bits, alrededor de 1 GB libre e internet para activar y para la IA de textos. Python y FFmpeg ya vienen adentro.</p></details>
+        <details><summary>¿Puedo usar la licencia en dos computadoras?</summary><p>No, cada licencia es para una PC. Si cambiás de equipo o reinstalás Windows, escribinos por WhatsApp.</p></details>
+        <details><summary>¿Garantiza ventas o que el video se haga viral?</summary><p>No. Te ayuda a producir más videos con tus propios clips. Lo que vendas depende de tu producto, tu contenido y tu mercado.</p></details>
+
+        <section id="novedades" aria-labelledby="t-novedades" hidden>
+          <p class="grupo dos-g" id="t-novedades">Novedades</p>
+          <div id="lista-novedades"></div>
+        </section>
+        <section id="respondidas" aria-labelledby="t-respondidas" hidden>
+          <p class="grupo dos-g" id="t-respondidas">Otras consultas respondidas</p>
+          <div id="lista-consultas"></div>
+        </section>
       </div>
-      <div class="resultado" aria-live="polite"><strong id="ahorro-anual"></strong><span id="ahorro-detalle"></span></div>
-      <p class="ayuda">Cuenta simple: lo que pagás hoy menos USD 17, por 12 meses. Vortex no reemplaza todas las funciones de cualquier herramienta paga, y las IA gratuitas incluidas tienen límites de uso.</p>
+
+      <aside class="tarjeta soporte" aria-labelledby="t-soporte">
+        <span class="estado">Responde las 24 horas</span>
+        <h3 id="t-soporte">Soporte por WhatsApp</h3>
+        <p>Instalación, pagos, activación o dudas de uso. Te atiende el asistente de VortexSuite, que recuerda lo que ya hablaron y te pasa con una persona si tu caso lo necesita.</p>
+        <a class="btn wa ancho" data-wa="Hola, necesito ayuda con VortexSuite Pro: " href="https://wa.me/595994403545" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+          Escribir al 0994 403 545
+        </a>
+        <p class="respaldo">¿No te responde? Respaldo directo: <a data-wa-respaldo="Hola, el asistente de VortexSuite no me respondió. Necesito ayuda con: " href="https://wa.me/595987469038" target="_blank" rel="noopener">0987 469 038</a></p>
+        <p class="ayuda">No mandes contraseñas. Para activar solo hacen falta el comprobante y tu Código Único.</p>
+      </aside>
     </div>
   </section>
 
-  <section id="novedades" aria-labelledby="t-novedades" hidden>
-    <h2 id="t-novedades">Novedades</h2>
-    <div id="lista-novedades"></div>
-  </section>
-
-  <section id="foro" aria-labelledby="t-foro">
-    <h2 id="t-foro">Foro de Consultas y Soporte</h2>
-    <details><summary>¿Qué necesito para usarlo?</summary><p>Una PC con Windows 10 u 11 de 64 bits e internet. No hace falta instalar Python ni FFmpeg.</p></details>
-    <details><summary>Windows me muestra un aviso al instalar</summary><p>El instalador todavía no tiene firma digital. En el aviso «Windows protegió su PC» tocá «Más información» y «Ejecutar de todas formas». Si dice «Control inteligente de aplicaciones», escribinos antes de pagar; no apagues protecciones.</p></details>
-    <details><summary>¿Cuándo pago?</summary><p>En la compra directa pagás cuando el programa ya abre en tu PC. En Hotmart pagás allí, recibís una clave de 7 días mientras corre la garantía y después la de tu plan.</p></details>
-    <details><summary>¿Puedo usar la licencia en dos computadoras?</summary><p>No: cada licencia es para una sola PC. Si cambiás de equipo o reinstalás Windows, escribinos.</p></details>
-    <details><summary>¿Garantiza ventas o viralidad?</summary><p>No. Ayuda a producir más videos con tus propios clips; los resultados dependen de tu producto, tu contenido y tu mercado.</p></details>
-    <details><summary>¿Puedo arrepentirme?</summary><p>Sí, dentro de los 7 días corridos o 5 días hábiles desde que recibís la clave, según la ley. El detalle está en las <a href="assets/condiciones.pdf">condiciones de venta</a>.</p></details>
-
-    <div class="tarjeta" style="margin-top:14px">
-      <h3>Hacé tu consulta</h3>
-      <p>El foro es público. No pongas teléfono, correo, código HWID, clave ni datos de pago.</p>
-      <div class="dos" style="margin-top:12px">
-        <a class="boton" id="nueva-consulta" href="https://github.com/vargasuilian0-hub/vortexsuite-oficial/issues/new?template=consulta.yml" target="_blank" rel="noopener">Publicar en el foro (cuenta gratis de GitHub)</a>
-        <a class="boton verde" id="consulta-wa" href="https://wa.me/595987469038" target="_blank" rel="noopener">Preguntar por WhatsApp (sin cuenta)</a>
+  <!-- FICHA TÉCNICA Y NOSOTROS -->
+  <section class="bloque" id="ficha" aria-labelledby="t-ficha">
+    <div class="cabeza"><h2 id="t-ficha">Ficha técnica</h2></div>
+    <div class="dos-col">
+      <table>
+        <tr><th scope="row">Archivo</th><td>VortexSuite_Pro_Setup.exe</td></tr>
+        <tr><th scope="row">Sistema</th><td>Windows 10 / 11 de 64 bits</td></tr>
+        <tr><th scope="row">Idioma</th><td>Español</td></tr>
+        <tr><th scope="row">Licencia</th><td>Activación por Código Único, 1 PC</td></tr>
+        <tr><th scope="row">Versión</th><td>1.3.0</td></tr>
+        <tr><th scope="row">Fecha</th><td>05 dic. 2026</td></tr>
+        <tr id="fila-tamano"><th scope="row">Tamaño</th><td id="tamano">236.3 MB</td></tr>
+        <tr id="fila-huella"><th scope="row">Huella SHA-256</th><td class="huella" id="huella">78d8f9976fad77638d4fc18612ce01e2ae75c900065d9275835f9a297036cd93</td></tr>
+        <tr><th scope="row">Necesita</th><td>Internet para activar y para la IA de textos, y cerca de 1 GB libre</td></tr>
+      </table>
+      <div class="tarjeta nosotros">
+        <h3>Quién está detrás</h3>
+        <p>VortexSuite Labs es la marca con la que Uilian Vargas desarrolla y vende VortexSuite Pro desde Coronel Oviedo, Paraguay.</p>
+        <p>Es una herramienta de escritorio para producir contenido con tus propios clips. Sirve para creadores, tiendas online, dropshipping, productos físicos e infoproductos. No prometemos viralidad ni ventas.</p>
       </div>
     </div>
-    <h3 class="titulillo">Consultas respondidas</h3>
-    <p class="ayuda" id="foro-estado" role="status">Cargando el foro…</p>
-    <div id="lista-consultas"></div>
+  </section>
+
+  <section class="cierre" aria-labelledby="t-cierre">
+    <h2 id="t-cierre">Probalo hoy en tu PC</h2>
+    <p>La descarga es libre. Instalalo, fijate que abra y recién después decidís si pagás.</p>
+    <div class="acciones">
+      <a class="btn xl" id="descargar-2" href="https://github.com/vargasuilian0-hub/vortexsuite-oficial/releases/download/v1.3.0/VortexSuite_Pro_Setup.exe">Descargar la 1.3.0</a>
+      <a class="btn wa xl" data-wa="Hola, quiero saber más de VortexSuite Pro." href="https://wa.me/595994403545" target="_blank" rel="noopener">Preguntar por WhatsApp</a>
+    </div>
   </section>
 
   <footer>
-    <p><strong>Vende:</strong> Uilian Vargas · RUC 6516425-3 · Coronel Oviedo, Paraguay · <a href="mailto:vargasuilian0@gmail.com">vargasuilian0@gmail.com</a> · WhatsApp <a href="https://wa.me/595973652403" target="_blank" rel="noopener">0973 652 403</a> / <a href="https://wa.me/595987469038" target="_blank" rel="noopener">0987 469 038</a></p>
-    <p><a href="assets/condiciones.pdf">Condiciones de venta, garantía y arrepentimiento (PDF)</a></p>
-    <p><strong>Privacidad:</strong> esta página no usa cookies propias ni guarda lo que escribís; para mostrar la cotización de referencia tu navegador consulta a Cambios Chaco; el código que pegás solo se usa en tu dispositivo para armar el mensaje de WhatsApp. Si nos escribís, usamos tus datos para responderte, venderte y darte soporte, y no los vendemos. GitHub, que aloja la página y el foro, puede registrar datos técnicos de tu visita; lo que publiques en el foro queda público con tu usuario de GitHub.</p>
+    <p><strong>Vende:</strong> Uilian Vargas · RUC 6516425-3 · Coronel Oviedo, Paraguay · <a href="mailto:vargasuilian0@gmail.com">vargasuilian0@gmail.com</a> · WhatsApp <a data-wa="Hola, tengo una consulta sobre VortexSuite Pro." href="https://wa.me/595994403545" target="_blank" rel="noopener">0994 403 545</a> (24 h) · respaldo <a href="https://wa.me/595987469038" target="_blank" rel="noopener">0987 469 038</a></p>
+    <p><a href="assets/condiciones.pdf">Condiciones de venta, garantía y arrepentimiento (PDF)</a> · <a href="links/">Enlaces rápidos</a></p>
+    <p><strong>Privacidad:</strong> esta página no usa cookies propias ni guarda lo que escribís. Para mostrar la cotización de referencia tu navegador consulta a Cambios Chaco, y para las novedades lee la API pública de GitHub. El Código Único que pegás solo se usa en tu dispositivo para armar el mensaje de WhatsApp. Si nos escribís, usamos tus datos para responderte, venderte y darte soporte, y no los vendemos. El servidor que aloja la página puede registrar datos técnicos de tu visita.</p>
   </footer>
 </main>
 
@@ -477,11 +738,12 @@ const CONFIG = {
       <h2 id="pago-titulo">Pago en Paraguay · 95.000 Gs</h2>
       <button type="button" class="cerrar" id="cerrar" aria-label="Cerrar">×</button>
     </div>
+    <p class="ayuda">Transferí el monto exacto y mandá el comprobante con tu Código Único. Te llega la clave por WhatsApp.</p>
 
     <h3>Datos para transferencia o alias</h3>
     <div class="dato"><div><span>Entidad</span><strong>Banco Familiar / Eko</strong></div><button type="button" class="copiar" data-copiar="Banco Familiar / Eko">Copiar</button></div>
     <div class="dato"><div><span>Titular</span><strong>Uilian Giovani Vargas</strong></div><button type="button" class="copiar" data-copiar="Uilian Giovani Vargas">Copiar</button></div>
-    <div class="dato"><div><span>Alias / N° de Cédula</span><strong>6516425</strong></div><button type="button" class="copiar" data-copiar="6516425">Copiar Alias</button></div>
+    <div class="dato"><div><span>Alias / N° de Cédula</span><strong>6516425</strong></div><button type="button" class="copiar" data-copiar="6516425">Copiar alias</button></div>
     <div class="dato"><div><span>Cuenta desde Banco Familiar</span><strong>81-62197</strong></div><button type="button" class="copiar" data-copiar="81-62197">Copiar</button></div>
     <div class="dato"><div><span>Cuenta desde otros bancos (SIPAP)</span><strong>8162197</strong></div><button type="button" class="copiar" data-copiar="8162197">Copiar</button></div>
     <div class="dato"><div><span>Monto exacto</span><strong>95.000 Gs</strong></div><button type="button" class="copiar" data-copiar="95000">Copiar</button></div>
@@ -490,8 +752,8 @@ const CONFIG = {
     <input id="hwid" autocomplete="off" spellcheck="false" maxlength="40" placeholder="XXXX-XXXX-XXXX-XXXX">
     <p class="ayuda">Lo ves al abrir VortexSuite Pro, en la pantalla de activación.</p>
     <p class="error" id="error" role="alert"></p>
-    <a class="boton verde" id="enviar" href="https://wa.me/595987469038" target="_blank" rel="noopener">Enviar Comprobante y Código a WhatsApp</a>
-    <p class="ayuda">Se abre WhatsApp con el mensaje escrito. Adjuntá ahí la foto del comprobante y tocá enviar.</p>
+    <a class="btn wa ancho" id="enviar" href="https://wa.me/595994403545" target="_blank" rel="noopener">Enviar comprobante y código por WhatsApp</a>
+    <p class="ayuda">Se abre WhatsApp con el mensaje escrito. Adjuntá la foto del comprobante y tocá enviar.</p>
   </div>
 </dialog>
 
@@ -499,68 +761,38 @@ const CONFIG = {
 (function () {
   "use strict";
   const $ = (id) => document.getElementById(id);
-  const whatsapp = (texto) => `https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(texto)}`;
+  const wa = (texto, numero) => `https://wa.me/${numero || CONFIG.WHATSAPP}` + (texto ? `?text=${encodeURIComponent(texto)}` : "");
 
-  $("descargar").href = CONFIG.DESCARGA_DRIVE || CONFIG.DESCARGA;
-  if (CONFIG.ANALISIS) { $("verificado").hidden = false; $("detalle-analisis").textContent = CONFIG.ANALISIS; }
-  if (CONFIG.TAMANO) { $("fila-tamano").hidden = false; $("tamano").textContent = CONFIG.TAMANO; $("peso").textContent = ` Pesa ${CONFIG.TAMANO}.`; }
-  if (CONFIG.SHA256) { $("fila-huella").hidden = false; $("huella").textContent = CONFIG.SHA256; }
+  /* WhatsApp: todos los botones van al Bot Setter; el respaldo solo donde se indica. */
+  document.querySelectorAll("[data-wa]").forEach((a) => { a.href = wa(a.dataset.wa); });
+  document.querySelectorAll("[data-wa-respaldo]").forEach((a) => { a.href = wa(a.dataset.waRespaldo, CONFIG.WHATSAPP_RESPALDO); });
 
+  /* Descarga y datos del instalador */
+  const enlace = CONFIG.DESCARGA_DRIVE || CONFIG.DESCARGA;
+  ["descargar", "descargar-2"].forEach((id) => { $(id).href = enlace; });
+  if (CONFIG.ANALISIS) $("detalle-analisis").textContent = "Huella SHA-256 verificada el " + (CONFIG.ANALISIS.match(/\d{2}\/\d{2}\/\d{4}/) || [""])[0];
+  else $("verificado").hidden = true;
+  if (CONFIG.TAMANO) { $("tamano").textContent = CONFIG.TAMANO; $("peso").textContent = CONFIG.TAMANO; } else { $("fila-tamano").hidden = true; }
+  if (CONFIG.SHA256) $("huella").textContent = CONFIG.SHA256; else $("fila-huella").hidden = true;
+
+  /* Pago */
   const ventana = $("pago");
-  $("pagar-wa").href = whatsapp("Hola, quiero el Plan Mensual de Lanzamiento de VortexSuite Pro (95.000 Gs).");
   $("pagar-hotmart").href = /^https:\/\//.test(CONFIG.HOTMART_MENSUAL) ? CONFIG.HOTMART_MENSUAL
-    : whatsapp("Hello / Hola, quiero el plan mensual de VortexSuite Pro (USD 17) con tarjeta. ¿Me pasás el link de Hotmart?");
+    : wa("Hello / Hola, quiero el plan mensual de VortexSuite Pro (USD 17) con tarjeta. ¿Me pasás el link de Hotmart?");
   $("ver-datos").addEventListener("click", () => { $("error").textContent = ""; ventana.showModal(); ventana.scrollTop = 0; });
-
-  const gastos = [...document.querySelectorAll(".gasto")];
-  const usd = (n) => `US$ ${Math.round(n).toLocaleString("es-PY")}`;
-  function calcular() {
-    const mes = gastos.reduce((s, c) => s + Math.max(0, Number(c.value) || 0), 0);
-    const ahorro = (mes - 17) * 12;
-    $("ahorro-anual").textContent = ahorro > 0 ? `${usd(ahorro)} menos por año` : "Hoy gastás menos que el plan";
-    $("ahorro-detalle").textContent = `Hoy: ${usd(mes)} por mes. Vortex: US$ 17 por mes y US$ 0 en APIs extra.`;
-  }
-  gastos.forEach((c) => c.addEventListener("input", calcular));
-  calcular();
-
-  /* Cotización de referencia de Cambios Chaco (Casa Central). Si no responde, no se muestra nada. */
-  fetch("https://www.cambioschaco.com.py/api/branch_office/1/exchange")
-    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-    .then((d) => {
-      const dolar = d.items.find((i) => i.isoCode === "USD");
-      const venta = Number(dolar && dolar.salePrice);
-      if (!(venta > 0)) return;
-      const cuando = new Date(d.updateTs).toLocaleString("es-PY", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", timeZone: "America/Asuncion" });
-      const caja = $("cambio");
-      caja.textContent = `Referencia: US$ 1 = ${venta.toLocaleString("es-PY")} Gs (venta, ${cuando}). US$ 17 son unos ${(venta * 17).toLocaleString("es-PY")} Gs; en Paraguay pagás 95.000 Gs. Fuente: `;
-      const a = document.createElement("a");
-      a.href = "https://www.cambioschaco.com.py/"; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Cambios Chaco";
-      caja.appendChild(a);
-      caja.hidden = false;
-    })
-    .catch(() => {});
-
   $("cerrar").addEventListener("click", () => ventana.close());
   ventana.addEventListener("click", (e) => { if (e.target === ventana) ventana.close(); });
 
   async function copiar(texto) {
-    try {
-      await navigator.clipboard.writeText(texto);
-      return true;
-    } catch {
+    try { await navigator.clipboard.writeText(texto); return true; }
+    catch {
       const area = document.createElement("textarea");
-      area.value = texto;
-      ventana.appendChild(area);
-      area.select();
-      const bien = document.execCommand("copy");
-      area.remove();
-      return bien;
+      area.value = texto; ventana.appendChild(area); area.select();
+      const bien = document.execCommand("copy"); area.remove(); return bien;
     }
   }
-
   document.querySelectorAll(".copiar").forEach((boton) => {
-    const rotulo = boton.textContent;
-    let espera;
+    const rotulo = boton.textContent; let espera;
     boton.addEventListener("click", async () => {
       const bien = await copiar(boton.dataset.copiar);
       boton.textContent = bien ? "¡Copiado!" : "No se pudo";
@@ -569,7 +801,6 @@ const CONFIG = {
       espera = setTimeout(() => { boton.textContent = rotulo; boton.classList.remove("listo"); }, 1600);
     });
   });
-
   $("hwid").addEventListener("input", () => { $("error").textContent = ""; });
   $("enviar").addEventListener("click", (e) => {
     const limpio = $("hwid").value.toUpperCase().replace(/[^0-9A-F]/g, "");
@@ -581,16 +812,108 @@ const CONFIG = {
     }
     const codigo = limpio.match(/.{4}/g).join("-");
     $("hwid").value = codigo;
-    e.currentTarget.href = whatsapp([
+    e.currentTarget.href = wa([
       "Hola, hice el pago de VortexSuite Pro.",
-      "Plan: Mensual de Lanzamiento (95.000 Gs)",
+      "Plan: Mensual (95.000 Gs)",
       `Mi Código Único (HWID): ${codigo}`,
       "Te adjunto el comprobante en este chat."
     ].join("\n"));
   });
+
+  /* Calculadora */
+  const PLAN = 17;
+  let cotizacion = 0;
+  const gastos = [...document.querySelectorAll(".gasto")];
+  const usd = (n) => `US$ ${Math.round(n).toLocaleString("es-PY")}`;
+  function calcular() {
+    let mes = 0;
+    gastos.forEach((c) => {
+      const v = Math.max(0, Number(c.value) || 0);
+      mes += v;
+      c.style.setProperty("--p", `${(v / Number(c.max)) * 100}%`);
+      $("o" + c.id.slice(1)).textContent = `${usd(v)}`;
+    });
+    const anual = (mes - PLAN) * 12;
+    if (anual > 0) {
+      $("ahorro-anual").textContent = usd(anual);
+      $("ahorro-detalle").textContent = "menos por año, si dejás de pagar esas herramientas";
+    } else {
+      $("ahorro-anual").textContent = "US$ 0";
+      $("ahorro-detalle").textContent = "Hoy gastás menos que el plan. Igual podés probarlo gratis.";
+    }
+    $("ahorro-gs").hidden = !(cotizacion > 0 && anual > 0);
+    if (cotizacion > 0 && anual > 0) $("ahorro-gs").textContent = `Unos ${(Math.round(anual * cotizacion / 1000) * 1000).toLocaleString("es-PY")} Gs al año, con la cotización de hoy.`;
+    $("b-hoy-t").textContent = `${usd(mes)}/mes`;
+    const tope = Math.max(mes, PLAN, 1);
+    $("b-hoy").style.width = `${(mes / tope) * 100}%`;
+    $("b-vx").style.width = `${(PLAN / tope) * 100}%`;
+  }
+  gastos.forEach((c) => c.addEventListener("input", calcular));
+  calcular();
+
+  /* Cotización de referencia de Cambios Chaco (Casa Central). Si no responde, no se muestra nada. */
+  fetch("https://www.cambioschaco.com.py/api/branch_office/1/exchange")
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then((d) => {
+      const dolar = d.items.find((i) => i.isoCode === "USD");
+      const venta = Number(dolar && dolar.salePrice);
+      if (!(venta > 0)) return;
+      cotizacion = venta; calcular();
+      const cuando = new Date(d.updateTs).toLocaleString("es-PY", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", timeZone: "America/Asuncion" });
+      const caja = $("cambio");
+      caja.textContent = `Referencia: US$ 1 = ${venta.toLocaleString("es-PY")} Gs (venta, ${cuando}). US$ 17 son unos ${(venta * 17).toLocaleString("es-PY")} Gs; en Paraguay pagás 95.000 Gs. Fuente: `;
+      const a = document.createElement("a");
+      a.href = "https://www.cambioschaco.com.py/"; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Cambios Chaco";
+      caja.appendChild(a); caja.hidden = false;
+    })
+    .catch(() => {});
+
+  /* Stepper de instalación */
+  const textos = [
+    "Buscá el archivo en tu carpeta de Descargas y abrilo con doble clic.",
+    "Si sale el aviso azul «Windows protegió su PC», tocá «Más información».",
+    "Aparece el botón «Ejecutar de todas formas». Tocalo y seguí el instalador como cualquier programa."
+  ];
+  const botones = [...document.querySelectorAll("#pasos button")];
+  const vistas = [...document.querySelectorAll(".vista")];
+  let actual = 0;
+  function irA(n) {
+    actual = n;
+    botones.forEach((b, i) => { b.toggleAttribute("aria-current", false); if (i === n) b.setAttribute("aria-current", "step"); b.classList.toggle("hecho", i < n); });
+    vistas.forEach((v, i) => { v.hidden = i !== n; });
+    $("paso-texto").textContent = textos[n];
+    $("paso-sig").textContent = n < 2 ? "Siguiente paso" : "Volver al inicio";
+  }
+  botones.forEach((b) => b.addEventListener("click", () => irA(Number(b.dataset.paso))));
+  $("paso-sig").addEventListener("click", () => irA(actual < 2 ? actual + 1 : 0));
+
+  /* Visor de capturas */
+  const visor = $("visor"), img = $("visor-img");
+  document.querySelectorAll(".captura").forEach((b) => b.addEventListener("click", () => {
+    img.src = b.dataset.grande; img.alt = b.querySelector("img").alt; visor.showModal();
+  }));
+  $("visor-cerrar").addEventListener("click", () => visor.close());
+  visor.addEventListener("click", (e) => { if (e.target === visor) visor.close(); });
+
+  /* Videos 9:16: se reproducen solos (sin sonido) solo mientras se ven en pantalla. */
+  const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const autos = document.querySelectorAll("video.auto");
+  if (quieto || !("IntersectionObserver" in window)) {
+    autos.forEach((v) => { v.controls = true; });
+  } else {
+    const ojo = new IntersectionObserver((entradas) => {
+      entradas.forEach((en) => {
+        const v = en.target;
+        if (en.isIntersecting) { const p = v.play(); if (p) p.catch(() => { v.controls = true; }); }
+        else v.pause();
+      });
+    }, { threshold: 0.35 });
+    autos.forEach((v) => ojo.observe(v));
+  }
 })();
 
-/* Foro y novedades: se leen de la API pública de GitHub. Todo texto ajeno entra como texto, nunca como HTML. */
+/* Novedades y consultas respondidas: se leen de la API pública de GitHub (no hace falta cuenta).
+   Todo texto ajeno entra como texto, nunca como HTML. Si no hay nada o no carga, la sección no aparece. */
 (function () {
   "use strict";
   const $ = (id) => document.getElementById(id);
@@ -604,14 +927,12 @@ const CONFIG = {
     if (texto !== undefined) e.textContent = texto;
     return e;
   };
-  $("nueva-consulta").href = `https://github.com/${CONFIG.FORO_REPO}/issues/new?template=consulta.yml`;
-  $("consulta-wa").href = `https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent("Hola, tengo una consulta sobre VortexSuite Pro: ")}`;
 
   async function pedir(ruta) {
     const clave = `foro:${ruta}`;
     try {
       const g = JSON.parse(sessionStorage.getItem(clave));
-      if (g && Date.now() - g.t < 180000) return g.datos;
+      if (g && Date.now() - g.t < 600000) return g.datos;
     } catch { /* sin copia guardada */ }
     const r = await fetch(API + ruta, { headers: { Accept: "application/vnd.github+json" } });
     if (!r.ok) throw new Error(r.status);
@@ -639,41 +960,29 @@ const CONFIG = {
       return c;
     }));
 
-    // Solo se muestran las consultas que el fundador ya respondió: así no aparece spam en la página.
     const tarjetas = reales.filter((i) => con(i, "consulta") && !con(i, "oculta")).map((i) => {
       const respuestas = comentarios.filter((c) => propio(c) && c.issue_url.endsWith(`/issues/${i.number}`))
         .sort((a, b) => a.created_at.localeCompare(b.created_at));
       if (!respuestas.length) return null;
       const c = crear("article", "entrada");
       c.append(crear("h4", "", i.title.replace(/^\[Consulta\]\s*/i, "") || "Consulta"),
-        crear("small", "", `${i.user.login} · ${fecha(i.created_at)}`), crear("p", "texto", limpiar(i.body)));
+        crear("small", "", fecha(i.created_at)), crear("p", "texto", limpiar(i.body)));
       respuestas.forEach((r) => {
         const caja = crear("div", "respuesta"), cuerpo = crear("div"), firma = crear("div");
         const img = crear("img");
-        img.src = foto;
-        img.alt = "Giovani Vargas";
-        firma.append(crear("strong", "", "Giovani Vargas"), crear("span", "fundador", "★ Fundador"));
+        img.src = foto; img.alt = "Giovani Vargas"; img.width = 40; img.height = 40;
+        firma.append(crear("strong", "", "Giovani Vargas"), crear("span", "fundador", "Fundador"));
         cuerpo.append(firma, crear("small", "", fecha(r.created_at)), crear("p", "texto", limpiar(r.body)));
         caja.append(img, cuerpo);
         c.append(caja);
       });
       return c;
     }).filter(Boolean);
-    $("lista-consultas").replaceChildren(...tarjetas.slice(0, 30));
-    $("foro-estado").textContent = tarjetas.length ? "" : "Todavía no hay consultas respondidas. Podés hacer la primera.";
+    $("lista-consultas").replaceChildren(...tarjetas.slice(0, 10));
+    $("respondidas").hidden = !tarjetas.length;
   }
 
-  cargar().catch(() => { $("foro-estado").textContent = "No pude cargar el foro en este momento. Probá más tarde o escribinos por WhatsApp."; });
-})();
-</script>
-<script>
-(() => {
-  const visor = document.getElementById("visor"), img = document.getElementById("visor-img");
-  document.querySelectorAll(".captura").forEach((b) => b.addEventListener("click", () => {
-    img.src = b.dataset.grande; img.alt = b.querySelector("img").alt; visor.showModal();
-  }));
-  document.getElementById("visor-cerrar").onclick = () => visor.close();
-  visor.addEventListener("click", (e) => { if (e.target === visor) visor.close(); });
+  cargar().catch(() => { /* sin novedades: la página sigue igual */ });
 })();
 </script>
 </body>
