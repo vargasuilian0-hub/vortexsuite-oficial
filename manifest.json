@@ -1,16 +1,19 @@
 {
   "esquema": 1,
   "producto": "VortexSuite Pro",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "version_minima": "1.3.0",
-  "fecha": "2026-12-05",
+  "fecha": "2026-12-09",
   "actualizado": "2026-12-09",
   "descarga": {
-    "url": "https://github.com/vargasuilian0-hub/vortexsuite-oficial/releases/download/v1.3.0/VortexSuite_Pro_Setup.exe",
-    "url_respaldo": "https://github.com/vargasuilian0-hub/vortexsuite-oficial/releases/latest/download/VortexSuite_Pro_Setup.exe",
-    "archivo": "VortexSuite_Pro_Setup.exe",
-    "tamano": "236.3 MB",
-    "sha256": "78d8f9976fad77638d4fc18612ce01e2ae75c900065d9275835f9a297036cd93"
+    "url": "https://github.com/vargasuilian0-hub/vortexsuite-oficial/releases/download/v1.4.0/VortexSuite_Pro_1.4.0_Windows.zip",
+    "url_respaldo": "https://github.com/vargasuilian0-hub/vortexsuite-oficial/releases/tag/v1.4.0",
+    "archivo": "VortexSuite_Pro_1.4.0_Windows.zip",
+    "tipo": "zip_portable",
+    "tamano": "385.4 MB",
+    "sha256": "aa201cbffdcbb3d7ab34b59acb3573d229937eef347daf1a5d2b13e45dac1c64",
+    "exe_suelto": "https://github.com/vargasuilian0-hub/vortexsuite-oficial/releases/download/v1.4.0/VortexSuite_Pro_1.4.0.exe",
+    "verificado": "2026-12-09"
   },
   "precios": {
     "paraguay": {
@@ -82,5 +85,13 @@
     "modo_por_defecto": "ensayo",
     "captcha": "pausa_y_aviso",
     "espera_captcha_s": 300
+  },
+  "build": {
+    "nombre": "Día 4",
+    "exe": "VortexSuite Pro.exe",
+    "exe_sha256": "37b07d939d088ea93e5c4685581f0821d3022ad2f6cf0d753185c913ce6bf648",
+    "exe_tamano": "102.0 MB",
+    "compilado": "PyInstaller 6.22.3 · Python 3.12.10",
+    "notas": "https://github.com/vargasuilian0-hub/vortexsuite-oficial/releases/tag/v1.4.0"
   }
 }
