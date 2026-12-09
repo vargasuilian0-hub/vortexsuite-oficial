@@ -13,8 +13,21 @@
     "sha256": "78d8f9976fad77638d4fc18612ce01e2ae75c900065d9275835f9a297036cd93"
   },
   "precios": {
-    "paraguay": { "monto": 95000, "moneda": "PYG", "periodo": "mes", "fijo": true, "texto": "95.000 Gs/mes" },
-    "exterior": { "monto": 17, "moneda": "USD", "periodo": "mes", "canal": "hotmart", "url": "", "texto": "USD 17/mes" }
+    "paraguay": {
+      "monto": 95000,
+      "moneda": "PYG",
+      "periodo": "mes",
+      "fijo": true,
+      "texto": "95.000 Gs/mes"
+    },
+    "exterior": {
+      "monto": 17,
+      "moneda": "USD",
+      "periodo": "mes",
+      "canal": "hotmart",
+      "url": "",
+      "texto": "USD 17/mes"
+    }
   },
   "whatsapp": {
     "principal": "595994403545",
@@ -25,6 +38,49 @@
   },
   "web": "https://vortexsuite.site/",
   "condiciones": "https://vortexsuite.site/assets/condiciones.pdf",
-  "vendedor": { "nombre": "Uilian Vargas", "ruc": "6516425-3", "ciudad": "Coronel Oviedo", "pais": "PY" },
-  "aviso": ""
+  "vendedor": {
+    "nombre": "Uilian Vargas",
+    "ruc": "6516425-3",
+    "ciudad": "Coronel Oviedo",
+    "pais": "PY"
+  },
+  "aviso": "",
+  "selectores_version": "2026-12-09",
+  "selectores": {
+    "tiktok": {
+      "url": "https://www.tiktok.com/tiktokstudio/upload",
+      "archivo": "input[type='file']",
+      "descripcion": "div[contenteditable='true']",
+      "publicar": "button[data-e2e='post_video_button'], button:has-text('Publicar'), button:has-text('Post')",
+      "confirmacion": "text=/(publicado|tu video se está publicando|your video has been uploaded|posted)/i"
+    },
+    "instagram": {
+      "url": "https://www.instagram.com/",
+      "crear": "svg[aria-label='Nueva publicación'], svg[aria-label='New post']",
+      "archivo": "input[type='file']",
+      "descripcion": "div[aria-label*='leyenda'], div[aria-label*='caption']",
+      "publicar": "div[role='button']:has-text('Compartir'), div[role='button']:has-text('Share')",
+      "confirmacion": "text=/(se compartió tu reel|your reel has been shared)/i"
+    },
+    "facebook": {
+      "url": "https://www.facebook.com/reels/create",
+      "archivo": "input[type='file']",
+      "descripcion": "div[contenteditable='true'][role='textbox']",
+      "publicar": "div[role='button']:has-text('Publicar'), div[role='button']:has-text('Publish')",
+      "confirmacion": "text=/(tu reel se publicó|your reel is now published)/i"
+    },
+    "youtube": {
+      "url": "https://studio.youtube.com",
+      "crear": "#create-icon",
+      "archivo": "input[type='file']",
+      "descripcion": "#title-textarea #textbox",
+      "publicar": "#done-button",
+      "confirmacion": "text=/(video publicado|video published)/i"
+    }
+  },
+  "redes_auto": {
+    "modo_por_defecto": "ensayo",
+    "captcha": "pausa_y_aviso",
+    "espera_captcha_s": 300
+  }
 }
